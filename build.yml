@@ -1,0 +1,14 @@
+name: Windows VST3
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --target BigBandVoicer_VST3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BigBandVoicer-Windows
+          path: build/BigBandVoicer_artefacts/Release/VST3/
+          if-no-files-found: error
