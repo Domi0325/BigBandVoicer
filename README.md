@@ -1,3 +1,9 @@
+# v0.3.2.2 Direct MIDI Test
+
+Windows diagnostic: create a loopMIDI port named `bigband` before enabling CC20 TEST. The plugin opens that exact device (case insensitive), retrying once per second if unavailable. A message-thread timer sends only channel 1 CC20, a 3-second triangle sweep, even with transport stopped while the host services timers. No notes are sent to loopMIDI. Disable the test to close the device. If the device is recreated, toggle the test off/on. Use only one test instance.
+
+FL MIDI settings: bigband input enabled, generic controller, port 50; output unassigned. Keep Voicer wrapper output 10 and existing note routing. Link the Surface test fader to port 50/channel 1/CC20. Check loopMIDI total data first. No preset-driven external CC automation yet. No device selector in this diagnostic; exact port name chosen to match current setup. Windows build and host test required.
+
 # Big Band Voicer v0.3 – Smart Voice Leading
 Experimental source based on v0.2. Separate VST3 identity BbV3. Build using the included Windows GitHub Actions workflow. Not compiled or tested in FL Studio here.
 
