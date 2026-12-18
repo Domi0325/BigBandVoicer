@@ -6,6 +6,8 @@
 #include <cmath>
 #include "Arranger.h"
 #include "Performance.h"
+#include "Organic.h"
+#include <atomic>
 class Voicer final : public juce::AudioProcessor, private juce::Timer {
 public:
  juce::AudioProcessorValueTreeState params{*this,nullptr,"Settings",layout()};
@@ -31,16 +33,23 @@ public:
   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"onset",1},"Vibrato onset ms",0.f,600.f,250.f));
   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"bendrange",1},"Receiver bend range semitones",1.f,12.f,2.f));
   p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"cctest",1},"CC20 TEST to bigband (3 sec sweep)",false));
+  p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"organic",1},"Organic CC automation",false));
+  const char* labels[]={"Vibrato depth","Vibrato rate","Dynamic pitch","Breath noise","Growl","Key noise"};
+  for(int k=0;k<6;++k){auto id=juce::String(k);auto name=juce::String(labels[k]);
+   p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"auto"+id,1},name+" auto",k==0||k==1));
+   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"min"+id,1},name+" minimum",0.f,1.f,0.f));
+   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"max"+id,1},name+" maximum",0.f,1.f,1.f));
+  }
   return p;
  }
- Voicer():AudioProcessor(BusesProperties().withOutput("Output",juce::AudioChannelSet::stereo(),true)){startTimerHz(60);}
+ Voicer():AudioProcessor(BusesProperties().withOutput("Output",juce::AudioChannelSet::stereo(),true)){for(auto& n: sounding)n.store(-1);startTimerHz(60);}
  ~Voicer() override {stopTimer(); midiDevice.reset();}
  const juce::String getName() const override{return "Big Band Voicer";}
  bool acceptsMidi() const override{return true;} bool producesMidi() const override{return true;} bool isMidiEffect() const override{return false;}
  double getTailLengthSeconds() const override{return 0;} int getNumPrograms() override{return 1;} int getCurrentProgram() override{return 0;} void setCurrentProgram(int) override{} const juce::String getProgramName(int) override{return {}; } void changeProgramName(int,const juce::String&) override{}
  bool hasEditor() const override{return true;} juce::AudioProcessorEditor* createEditor() override{return new juce::GenericAudioProcessorEditor(*this);}
  void prepareToPlay(double sr,int) override{sampleRate=sr; clock=0; deadline=-1; latest=-1; perf=Performance{}; wasHuman=false;held={}; active.fill(-1); velocity.fill(0); previousMode=-1; previousFlags=-1;}
- void releaseResources() override{}
+ void releaseResources() override{for(auto& n:sounding)n.store(-1); }
  bool isBusesLayoutSupported(const BusesLayout& l) const override{return l.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
  void getStateInformation(juce::MemoryBlock& b) override{if(auto x=params.copyState().createXml())copyXmlToBinary(*x,b);}
  void setStateInformation(const void* d,int n) override{if(auto x=getXmlFromBinary(d,n))if(x->hasTagName(params.state.getType()))params.replaceState(juce::ValueTree::fromXml(*x));}
@@ -52,7 +61,7 @@ public:
   int style=int(*params.getRawParameterValue("style"));
   int flags=512*style+int(smart)+2*int(legato)+4*int(range)+8*int(lead)+16*leader;
   auto val=[&](const char* id){return params.getRawParameterValue(id)->load();};
-  bool human=val("human")>.5f; auto preset=Performance::presets[int(val("preset"))];
+  bool human=val("human")>.5f && val("organic")<=.5f; auto preset=Performance::presets[int(val("preset"))];
   int block=audio.getNumSamples();
   auto update=[&](int pos){
    std::array<int,16> desired; desired.fill(-1); std::array<int,16> notes{}; int n=0;
@@ -126,6 +135,7 @@ public:
    else if(m.isController()||m.isPitchWheel()||m.isChannelPressure()){for(int c=first;c<std::min(16,first+count);++c){auto copy=m;copy.setChannel(c+1);out.addEvent(copy,pos);}}
   } if(pending>=0)update(pending); if(block>0)advance(block-1);
   if(block>0){for(int c=0;c<16;++c){if(human && active[c]>=0){float pitch=perf.tick(c,float(block/sampleRate),preset.cents*val("cents"),preset.depth*val("depth"),val("onset")/1000,val("amount"));out.addEvent(juce::MidiMessage::pitchWheel(c+1,Performance::bend(pitch,val("bendrange"))),block-1);}else if(wasHuman)out.addEvent(juce::MidiMessage::pitchWheel(c+1,8192),block-1);}} wasHuman=human;
+  for(int i=0;i<4;++i)sounding[i].store(first+i<16?active[first+i]:-1);
   clock+=block;midi.swapWith(out);
  }
 private:
@@ -133,10 +143,13 @@ private:
  std::unique_ptr<juce::MidiOutput> midiDevice;
  double testStart=0, nextRetry=0;
  int lastSent=-1;
+ Organic organic; std::array<std::atomic<int>,4> sounding; std::array<int,24> lastCC{}; double lastTick=0; bool wasTest=false;
  void timerCallback() override {
   const double now=juce::Time::getMillisecondCounterHiRes();
-  if(params.getRawParameterValue("cctest")->load()<=.5f){
-   midiDevice.reset(); lastSent=-1; nextRetry=0; return;
+  bool test=params.getRawParameterValue("cctest")->load()>.5f;
+  bool automatic=params.getRawParameterValue("organic")->load()>.5f;
+  if(!test && !automatic){
+   midiDevice.reset(); lastSent=-1; nextRetry=0; lastCC.fill(-1); lastTick=0; wasTest=false; return;
   }
   if(!midiDevice){
    if(now<nextRetry)return;
@@ -147,8 +160,21 @@ private:
     }
    }
    if(!midiDevice)return;
-   testStart=now; lastSent=-1;
+   testStart=now; lastSent=-1; lastCC.fill(-1);
   }
+  if(!test){
+   if(wasTest)lastCC.fill(-1);wasTest=false;
+   float dt=lastTick>0?float(std::clamp((now-lastTick)/1000.0,0.0,.1)):.016f;lastTick=now;
+   auto val=[&](const juce::String& id){return params.getRawParameterValue(id)->load();};
+   for(int i=0;i<4;++i){auto values=organic.tick(i,sounding[i].load(),dt,int(val("preset")),val("amount"),val("onset")/1000.f);
+    for(int k=0;k<6;++k){auto id=juce::String(k);int j=k*4+i;if(val("auto"+id)<.5f){lastCC[j]=-1;continue;}
+     float lo=val("min"+id),hi=val("max"+id);if(lo>hi)std::swap(lo,hi);
+     int v=int(127.f*(lo+(hi-lo)*values[k])+.5f);
+     if(v!=lastCC[j]){midiDevice->sendMessageNow(juce::MidiMessage::controllerEvent(1,20+j,v));lastCC[j]=v;}
+    }
+   }return;
+  }
+  if(!wasTest){testStart=now;lastSent=-1;}wasTest=true;
   const double phase=std::fmod((now-testStart)/3000.0,1.0);
   const int value=int(127.0*(1.0-std::abs(2.0*phase-1.0))+.5);
   if(value!=lastSent){

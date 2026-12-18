@@ -21,3 +21,6 @@ Separate plugin ID Bb32. Existing arrangement engine retained. Lead two-note ove
 
 ## v0.3.2.1 CC diagnostic
 Enable CC20 TEST in the generic editor. Sends a 0–127–0 triangle every three seconds on the first output MIDI channel, even without notes while the host processes blocks. OFF stops sending and leaves the receiver at its last value. Keep pitch humanizer off during testing. CC20 is a proposed mapping, not a SWAM default. FL Surface internal MIDI linking is unverified. Separate VST3 identity. No AUTO CC mode yet. Windows build and host testing required.
+
+## v0.3.3 Organic CC preview
+Enable Organic CC automation, disable CC20 TEST. The direct bigband device sends channel 1 CC20–43, parameter-major order (Alto, Tenor 1, Tenor 2, Bari). Depth and rate enabled by default; other groups opt-in. Min/max are normalized Surface limits, not physical units. Presets are heuristic; native SWAM mapping must be calibrated. Expression is untouched. Organic mode disables legacy generated pitch bend. Test mode takes precedence. Disable a group to stop sending it (last value remains). Use only one active Voicer instance per loopMIDI port. Generic editor retained; six-tab UI, per-player range editing, device selection and individual test buttons are not implemented. Windows build and FL integration not verified.
