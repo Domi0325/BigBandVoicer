@@ -29,6 +29,7 @@ public:
   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"depth",1},"Vibrato multiplier",0.f,2.f,1.f));
   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"onset",1},"Vibrato onset ms",0.f,600.f,250.f));
   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"bendrange",1},"Receiver bend range semitones",1.f,12.f,2.f));
+  p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"cctest",1},"CC20 TEST (3 sec sweep)",false));
   return p;
  }
  Voicer():AudioProcessor(BusesProperties().withOutput("Output",juce::AudioChannelSet::stereo(),true)){}
@@ -36,7 +37,7 @@ public:
  bool acceptsMidi() const override{return true;} bool producesMidi() const override{return true;} bool isMidiEffect() const override{return false;}
  double getTailLengthSeconds() const override{return 0;} int getNumPrograms() override{return 1;} int getCurrentProgram() override{return 0;} void setCurrentProgram(int) override{} const juce::String getProgramName(int) override{return {}; } void changeProgramName(int,const juce::String&) override{}
  bool hasEditor() const override{return true;} juce::AudioProcessorEditor* createEditor() override{return new juce::GenericAudioProcessorEditor(*this);}
- void prepareToPlay(double sr,int) override{sampleRate=sr; clock=0; deadline=-1; latest=-1; perf=Performance{}; wasHuman=false;held={}; active.fill(-1); velocity.fill(0); previousMode=-1; previousFlags=-1;}
+ void prepareToPlay(double sr,int) override{sampleRate=sr; clock=0; deadline=-1; latest=-1; perf=Performance{}; wasHuman=false;ccPhase=0;ccLast=-1;ccChannel=-1;held={}; active.fill(-1); velocity.fill(0); previousMode=-1; previousFlags=-1;}
  void releaseResources() override{}
  bool isBusesLayoutSupported(const BusesLayout& l) const override{return l.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
  void getStateInformation(juce::MemoryBlock& b) override{if(auto x=params.copyState().createXml())copyXmlToBinary(*x,b);}
@@ -122,9 +123,19 @@ public:
    else if(m.isAllNotesOff()||m.isAllSoundOff()){held.fill(false);deadline=-1;pending=pos;}
    else if(m.isController()||m.isPitchWheel()||m.isChannelPressure()){for(int c=first;c<std::min(16,first+count);++c){auto copy=m;copy.setChannel(c+1);out.addEvent(copy,pos);}}
   } if(pending>=0)update(pending); if(block>0)advance(block-1);
-  if(block>0){for(int c=0;c<16;++c){if(human && active[c]>=0){float pitch=perf.tick(c,float(block/sampleRate),preset.cents*val("cents"),preset.depth*val("depth"),val("onset")/1000,val("amount"));out.addEvent(juce::MidiMessage::pitchWheel(c+1,Performance::bend(pitch,val("bendrange"))),block-1);}else if(wasHuman)out.addEvent(juce::MidiMessage::pitchWheel(c+1,8192),block-1);}} wasHuman=human;clock+=block;midi.swapWith(out);
+  if(block>0){for(int c=0;c<16;++c){if(human && active[c]>=0){float pitch=perf.tick(c,float(block/sampleRate),preset.cents*val("cents"),preset.depth*val("depth"),val("onset")/1000,val("amount"));out.addEvent(juce::MidiMessage::pitchWheel(c+1,Performance::bend(pitch,val("bendrange"))),block-1);}else if(wasHuman)out.addEvent(juce::MidiMessage::pitchWheel(c+1,8192),block-1);}} wasHuman=human;
+  if(block>0 && val("cctest")>.5f){
+   if(ccChannel!=first){ccPhase=0;ccLast=-1;ccChannel=first;}
+   for(int pos=0;pos<block;++pos){
+    int value=int(127.0*(1.0-std::abs(2.0*ccPhase-1.0))+.5);
+    if(value!=ccLast){out.addEvent(juce::MidiMessage::controllerEvent(first+1,20,value),pos);ccLast=value;}
+    ccPhase+=1.0/(3.0*sampleRate);if(ccPhase>=1.0)ccPhase-=1.0;
+   }
+  }else{ccPhase=0;ccLast=-1;ccChannel=-1;}
+  clock+=block;midi.swapWith(out);
  }
 private:
+ double ccPhase=0; int ccLast=-1,ccChannel=-1;
  Performance perf; double sampleRate=44100; int64_t clock=0,deadline=-1; int latest=-1; bool wasHuman=false;
  std::array<bool,128> held{}; std::array<int,128> velocity{}; std::array<int,16> active{}; juce::MidiBuffer out; int previousMode=-1,previousCount=-1,previousFirst=-1; bool previousFill=false; int previousFlags=-1;
 };
