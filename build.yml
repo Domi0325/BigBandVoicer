@@ -6,6 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --target JazzAttackTests
+      - run: .\build\Release\JazzAttackTests.exe
       - run: cmake --build build --config Release --target BigBandVoicer_VST3
       - uses: actions/upload-artifact@v4
         with:

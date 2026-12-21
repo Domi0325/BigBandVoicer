@@ -1,0 +1,490 @@
+{
+  "instrument": "SWAM Alto Sax",
+  "preset": "0 Flat",
+  "user_reported_settings": {
+    "expression": 0.5,
+    "vibrato_rate_hz": 5,
+    "vibrato_random_rate": 0,
+    "dynamic_pitch": 0,
+    "attack_start": 2,
+    "attack_control": "Vel. Hard",
+    "release_ms": 10,
+    "reverb": "off"
+  },
+  "source_files": [
+    "Alto_Vibrato_Depth000_DRY(1).wav",
+    "Alto_Vibrato_Depth025_DRY.wav",
+    "Alto_Vibrato_Depth050_DRY.wav",
+    "Alto_Vibrato_Depth075_DRY.wav",
+    "Alto_Vibrato_Depth100_DRY.wav",
+    "Alto_Vibrato_Depth120_DRY.wav"
+  ],
+  "method": "Mono channel mean; fundamental complex demodulation at expected MIDI pitch, lowpass 45 Hz; instantaneous frequency from phase derivative, 20 Hz smoothing; 3 s central sustained interval; least-squares sinusoid plus linear trend with best frequency 3-8 Hz, 0.01 Hz grid. Amplitude is sinusoidal semi-amplitude, not peak-to-peak. Zero-depth frequency not meaningful. Pitch offset is mean across notes of median instantaneous cents relative to A440 equal temperament.",
+  "notes_total": 36,
+  "sample_rate": 48000,
+  "summary": [
+    {
+      "depth": 0.0,
+      "fitted_amplitude_cent": 0.12495436042691882,
+      "frequency_hz": null,
+      "amplitude_min_cent": 0.07397159899348954,
+      "amplitude_max_cent": 0.16253382549110293,
+      "median_pitch_offset_mean_cent": 0.5301002102725466,
+      "detrended_p95_p5_half_range_mean_cent": 2.3978392182883175,
+      "fit_r2_mean": 0.003395470445875589
+    },
+    {
+      "depth": 0.25,
+      "fitted_amplitude_cent": 8.275184517632908,
+      "frequency_hz": 4.9449999999999585,
+      "amplitude_min_cent": 7.566346840799646,
+      "amplitude_max_cent": 9.562286014095347,
+      "median_pitch_offset_mean_cent": -1.9340594975977792,
+      "detrended_p95_p5_half_range_mean_cent": 9.422365315226264,
+      "fit_r2_mean": 0.8904659303496198
+    },
+    {
+      "depth": 0.5,
+      "fitted_amplitude_cent": 16.407125956466817,
+      "frequency_hz": 5.018333333333291,
+      "amplitude_min_cent": 14.489536098509312,
+      "amplitude_max_cent": 18.20716989569674,
+      "median_pitch_offset_mean_cent": -7.7958982458393615,
+      "detrended_p95_p5_half_range_mean_cent": 17.689708761870296,
+      "fit_r2_mean": 0.9224683317432506
+    },
+    {
+      "depth": 0.75,
+      "fitted_amplitude_cent": 23.75393061010745,
+      "frequency_hz": 5.011666666666624,
+      "amplitude_min_cent": 21.641715941878537,
+      "amplitude_max_cent": 25.020210919437144,
+      "median_pitch_offset_mean_cent": -12.472293922126143,
+      "detrended_p95_p5_half_range_mean_cent": 25.809869956093223,
+      "fit_r2_mean": 0.9167745304903882
+    },
+    {
+      "depth": 1.0,
+      "fitted_amplitude_cent": 31.259379320558207,
+      "frequency_hz": 4.984999999999958,
+      "amplitude_min_cent": 28.980174964735703,
+      "amplitude_max_cent": 33.102072825652655,
+      "median_pitch_offset_mean_cent": -17.811140328610136,
+      "detrended_p95_p5_half_range_mean_cent": 33.53051186703391,
+      "fit_r2_mean": 0.9275021104253377
+    },
+    {
+      "depth": 1.2,
+      "fitted_amplitude_cent": 36.77130651816714,
+      "frequency_hz": 5.034999999999957,
+      "amplitude_min_cent": 33.4733894382212,
+      "amplitude_max_cent": 39.19860884837965,
+      "median_pitch_offset_mean_cent": -22.66826170963617,
+      "detrended_p95_p5_half_range_mean_cent": 42.11692534562269,
+      "fit_r2_mean": 0.8289362733202101
+    }
+  ],
+  "per_note": [
+    {
+      "depth": 0,
+      "note": 0,
+      "midi": 67,
+      "fft_peak": 392.6027397260274,
+      "rate": 3.1599999999999966,
+      "amp": 0.14534320298093828,
+      "p90": 2.5752046402524362,
+      "r2": 0.003843519963141251,
+      "pitch_offset": 3.192044833655326
+    },
+    {
+      "depth": 0,
+      "note": 1,
+      "midi": 67,
+      "fft_peak": 391.50684931506845,
+      "rate": 5.34999999999995,
+      "amp": 0.07397159899348954,
+      "p90": 2.3956714754451482,
+      "r2": 0.001088417902802008,
+      "pitch_offset": -1.1735767929496133
+    },
+    {
+      "depth": 0,
+      "note": 2,
+      "midi": 60,
+      "fft_peak": 261.9178082191781,
+      "rate": 3.699999999999985,
+      "amp": 0.12080475793022263,
+      "p90": 2.3541066525368537,
+      "r2": 0.0030124003742110217,
+      "pitch_offset": 1.977150135074102
+    },
+    {
+      "depth": 0,
+      "note": 3,
+      "midi": 60,
+      "fft_peak": 261.3698630136986,
+      "rate": 3.2099999999999955,
+      "amp": 0.1443426750474584,
+      "p90": 1.9598486193713067,
+      "r2": 0.005771661497711689,
+      "pitch_offset": -1.298097855072648
+    },
+    {
+      "depth": 0,
+      "note": 4,
+      "midi": 74,
+      "fft_peak": 588.2191780821918,
+      "rate": 3.0,
+      "amp": 0.16253382549110293,
+      "p90": 2.6201347108879633,
+      "r2": 0.00433622144497281,
+      "pitch_offset": 1.9717971584920542
+    },
+    {
+      "depth": 0,
+      "note": 5,
+      "midi": 74,
+      "fft_peak": 586.5753424657534,
+      "rate": 3.0,
+      "amp": 0.10273010211830114,
+      "p90": 2.4820692112361966,
+      "r2": 0.0023206014924147533,
+      "pitch_offset": -1.4887162175639412
+    },
+    {
+      "depth": 25,
+      "note": 0,
+      "midi": 67,
+      "fft_peak": 391.7808219178082,
+      "rate": 4.939999999999959,
+      "amp": 9.009584375817415,
+      "p90": 10.299256161718983,
+      "r2": 0.8940684959449698,
+      "pitch_offset": -1.2916830517738922
+    },
+    {
+      "depth": 25,
+      "note": 1,
+      "midi": 67,
+      "fft_peak": 391.7808219178082,
+      "rate": 4.979999999999958,
+      "amp": 9.562286014095347,
+      "p90": 11.157730016036838,
+      "r2": 0.8780928715714593,
+      "pitch_offset": -1.5719598832923145
+    },
+    {
+      "depth": 25,
+      "note": 2,
+      "midi": 60,
+      "fft_peak": 261.3698630136986,
+      "rate": 4.959999999999958,
+      "amp": 7.954317914299375,
+      "p90": 8.779885224383127,
+      "r2": 0.9074059998489321,
+      "pitch_offset": -1.45304466257984
+    },
+    {
+      "depth": 25,
+      "note": 3,
+      "midi": 60,
+      "fft_peak": 261.3698630136986,
+      "rate": 4.959999999999958,
+      "amp": 7.845914521451457,
+      "p90": 8.984215948204476,
+      "r2": 0.8703540651891305,
+      "pitch_offset": -1.7748606650453336
+    },
+    {
+      "depth": 25,
+      "note": 4,
+      "midi": 74,
+      "fft_peak": 586.5753424657534,
+      "rate": 4.949999999999958,
+      "amp": 7.712657439334212,
+      "p90": 8.827206858556691,
+      "r2": 0.8793553156434448,
+      "pitch_offset": -1.8439035758907836
+    },
+    {
+      "depth": 25,
+      "note": 5,
+      "midi": 74,
+      "fft_peak": 586.3013698630136,
+      "rate": 4.87999999999996,
+      "amp": 7.566346840799646,
+      "p90": 8.485897682457463,
+      "r2": 0.9135188338997828,
+      "pitch_offset": -3.6689051470045104
+    },
+    {
+      "depth": 50,
+      "note": 0,
+      "midi": 67,
+      "fft_peak": 390.958904109589,
+      "rate": 4.969999999999958,
+      "amp": 17.034581777144954,
+      "p90": 18.3740356401955,
+      "r2": 0.9272269545991331,
+      "pitch_offset": -6.649573949484282
+    },
+    {
+      "depth": 50,
+      "note": 1,
+      "midi": 67,
+      "fft_peak": 390.6849315068493,
+      "rate": 5.049999999999956,
+      "amp": 18.20716989569674,
+      "p90": 19.770368523421595,
+      "r2": 0.9283832359236868,
+      "pitch_offset": -7.585405640745607
+    },
+    {
+      "depth": 50,
+      "note": 2,
+      "midi": 60,
+      "fft_peak": 260.2739726027397,
+      "rate": 5.019999999999957,
+      "amp": 16.03583127202947,
+      "p90": 17.884198015379603,
+      "r2": 0.8794218350130495,
+      "pitch_offset": -10.168940221020268
+    },
+    {
+      "depth": 50,
+      "note": 3,
+      "midi": 60,
+      "fft_peak": 260.2739726027397,
+      "rate": 5.079999999999956,
+      "amp": 16.959162962350117,
+      "p90": 18.128151664867858,
+      "r2": 0.9291921078488363,
+      "pitch_offset": -9.727996016564123
+    },
+    {
+      "depth": 50,
+      "note": 4,
+      "midi": 74,
+      "fft_peak": 585.7534246575342,
+      "rate": 4.979999999999958,
+      "amp": 15.716473733070305,
+      "p90": 16.55280015244949,
+      "r2": 0.9322864913365512,
+      "pitch_offset": -5.0336360790866355
+    },
+    {
+      "depth": 50,
+      "note": 5,
+      "midi": 74,
+      "fft_peak": 584.931506849315,
+      "rate": 5.009999999999957,
+      "amp": 14.489536098509312,
+      "p90": 15.428698574907733,
+      "r2": 0.9382993657382472,
+      "pitch_offset": -7.609837568135253
+    },
+    {
+      "depth": 75,
+      "note": 0,
+      "midi": 67,
+      "fft_peak": 389.86301369863014,
+      "rate": 4.969999999999958,
+      "amp": 25.020210919437144,
+      "p90": 26.792001267488672,
+      "r2": 0.9506441378601279,
+      "pitch_offset": -11.67900781678339
+    },
+    {
+      "depth": 75,
+      "note": 1,
+      "midi": 67,
+      "fft_peak": 389.31506849315065,
+      "rate": 5.079999999999956,
+      "amp": 24.33358661305114,
+      "p90": 27.096204790074147,
+      "r2": 0.8798806588073469,
+      "pitch_offset": -14.000013676651761
+    },
+    {
+      "depth": 75,
+      "note": 2,
+      "midi": 60,
+      "fft_peak": 260.2739726027397,
+      "rate": 4.969999999999958,
+      "amp": 24.067631016277993,
+      "p90": 26.34530533181886,
+      "r2": 0.9246529705102344,
+      "pitch_offset": -10.66639634129546
+    },
+    {
+      "depth": 75,
+      "note": 3,
+      "midi": 60,
+      "fft_peak": 260.2739726027397,
+      "rate": 4.979999999999958,
+      "amp": 24.779285641275354,
+      "p90": 27.18493179375468,
+      "r2": 0.9197412169360641,
+      "pitch_offset": -11.534418730783994
+    },
+    {
+      "depth": 75,
+      "note": 4,
+      "midi": 74,
+      "fft_peak": 578.3561643835616,
+      "rate": 5.049999999999956,
+      "amp": 22.681153528724547,
+      "p90": 24.21068089669189,
+      "r2": 0.9340742255930988,
+      "pitch_offset": -12.691566324903231
+    },
+    {
+      "depth": 75,
+      "note": 5,
+      "midi": 74,
+      "fft_peak": 577.8082191780821,
+      "rate": 5.019999999999957,
+      "amp": 21.641715941878537,
+      "p90": 23.230095656731102,
+      "r2": 0.8916539732354564,
+      "pitch_offset": -14.262360642339022
+    },
+    {
+      "depth": 100,
+      "note": 0,
+      "midi": 67,
+      "fft_peak": 384.1095890410959,
+      "rate": 5.009999999999957,
+      "amp": 33.102072825652655,
+      "p90": 34.79927088102711,
+      "r2": 0.9353565086280047,
+      "pitch_offset": -17.56410910739438
+    },
+    {
+      "depth": 100,
+      "note": 1,
+      "midi": 67,
+      "fft_peak": 383.5616438356164,
+      "rate": 4.949999999999958,
+      "amp": 31.690079931766096,
+      "p90": 33.17042163799935,
+      "r2": 0.9363087471470287,
+      "pitch_offset": -19.442704668473333
+    },
+    {
+      "depth": 100,
+      "note": 2,
+      "midi": 60,
+      "fft_peak": 259.4520547945205,
+      "rate": 4.989999999999958,
+      "amp": 32.51700772121709,
+      "p90": 37.050535293511984,
+      "r2": 0.9039478750429494,
+      "pitch_offset": -17.919064034400854
+    },
+    {
+      "depth": 100,
+      "note": 3,
+      "midi": 60,
+      "fft_peak": 258.90410958904107,
+      "rate": 4.939999999999959,
+      "amp": 31.546132184882588,
+      "p90": 34.565413411904935,
+      "r2": 0.916814649082721,
+      "pitch_offset": -20.352748787588208
+    },
+    {
+      "depth": 100,
+      "note": 4,
+      "midi": 74,
+      "fft_peak": 577.5342465753424,
+      "rate": 4.979999999999958,
+      "amp": 28.980174964735703,
+      "p90": 30.757117679415735,
+      "r2": 0.9183655518894124,
+      "pitch_offset": -16.383032541140015
+    },
+    {
+      "depth": 100,
+      "note": 5,
+      "midi": 74,
+      "fft_peak": 577.8082191780821,
+      "rate": 5.0399999999999565,
+      "amp": 29.720808295095093,
+      "p90": 30.84031229834433,
+      "r2": 0.9542193307619095,
+      "pitch_offset": -15.205182832664027
+    },
+    {
+      "depth": 120,
+      "note": 0,
+      "midi": 67,
+      "fft_peak": 383.2876712328767,
+      "rate": 5.029999999999957,
+      "amp": 38.24424722566088,
+      "p90": 42.604049736658325,
+      "r2": 0.8752418532780037,
+      "pitch_offset": -22.482118732305878
+    },
+    {
+      "depth": 120,
+      "note": 1,
+      "midi": 67,
+      "fft_peak": 383.01369863013696,
+      "rate": 5.009999999999957,
+      "amp": 38.72865983457125,
+      "p90": 44.590785483997195,
+      "r2": 0.8634058117928668,
+      "pitch_offset": -24.01486030891873
+    },
+    {
+      "depth": 120,
+      "note": 2,
+      "midi": 60,
+      "fft_peak": 253.972602739726,
+      "rate": 5.069999999999956,
+      "amp": 33.4733894382212,
+      "p90": 42.57108107385996,
+      "r2": 0.588253184497941,
+      "pitch_offset": -23.877120619192176
+    },
+    {
+      "depth": 120,
+      "note": 3,
+      "midi": 60,
+      "fft_peak": 253.972602739726,
+      "rate": 5.049999999999956,
+      "amp": 39.19860884837965,
+      "p90": 44.8204084621438,
+      "r2": 0.8244006129539534,
+      "pitch_offset": -23.594499373561867
+    },
+    {
+      "depth": 120,
+      "note": 4,
+      "midi": 74,
+      "fft_peak": 575.6164383561644,
+      "rate": 4.989999999999958,
+      "amp": 35.627090718879025,
+      "p90": 39.380230520301,
+      "r2": 0.9151709474273332,
+      "pitch_offset": -23.18046749703152
+    },
+    {
+      "depth": 120,
+      "note": 5,
+      "midi": 74,
+      "fft_peak": 576.986301369863,
+      "rate": 5.059999999999956,
+      "amp": 35.355843043290804,
+      "p90": 38.73499679677587,
+      "r2": 0.9071452299711624,
+      "pitch_offset": -18.860503726806833
+    }
+  ],
+  "limitations": [
+    "One preset, one expression and rate setting, two repeats per pitch. Settings provided by user/protocol not embedded in WAV.",
+    "Max depth less sinusoidal; fitted amplitude may underestimate extreme excursions.",
+    "Pitch offset observed, not yet validated across expression/rate; do not auto compensate without further tests."
+  ]
+}

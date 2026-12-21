@@ -7,6 +7,7 @@
 #include "Arranger.h"
 #include "Performance.h"
 #include "Organic.h"
+#include "JazzAttack.h"
 #include <atomic>
 class Voicer final : public juce::AudioProcessor, private juce::Timer {
 public:
@@ -40,6 +41,15 @@ public:
    p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"min"+id,1},name+" minimum",0.f,1.f,0.f));
    p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"max"+id,1},name+" maximum",0.f,1.f,1.f));
   }
+  p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"jazzattack",1},"Jazz adaptive attack (Vel. Hard)",false));
+  p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"attackmix",1},"Adaptive attack strength",0.f,1.f,.7f));
+  p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"velprotect",1},"Soft-context velocity outlier protection",true));
+  const char* playerNames[]={"Alto","Tenor 1","Tenor 2","Baritone"};
+  for(int i=0;i<4;++i){
+   auto id=juce::String(i); auto name=juce::String(playerNames[i]);
+   p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"attackon"+id,1},name+" adaptive attack",true));
+   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"attacktrim"+id,1},name+" attack time multiplier",.5f,1.5f,1.f));
+  }
   return p;
  }
  Voicer():AudioProcessor(BusesProperties().withOutput("Output",juce::AudioChannelSet::stereo(),true)){for(auto& n: sounding)n.store(-1);startTimerHz(60);}
@@ -48,7 +58,7 @@ public:
  bool acceptsMidi() const override{return true;} bool producesMidi() const override{return true;} bool isMidiEffect() const override{return false;}
  double getTailLengthSeconds() const override{return 0;} int getNumPrograms() override{return 1;} int getCurrentProgram() override{return 0;} void setCurrentProgram(int) override{} const juce::String getProgramName(int) override{return {}; } void changeProgramName(int,const juce::String&) override{}
  bool hasEditor() const override{return true;} juce::AudioProcessorEditor* createEditor() override{return new juce::GenericAudioProcessorEditor(*this);}
- void prepareToPlay(double sr,int) override{sampleRate=sr; clock=0; deadline=-1; latest=-1; perf=Performance{}; wasHuman=false;held={}; active.fill(-1); velocity.fill(0); previousMode=-1; previousFlags=-1;}
+ void prepareToPlay(double sr,int) override{sampleRate=sr; clock=0; deadline=-1; latest=-1; perf=Performance{}; attackRng=Performance{}; velocityContext.reset(); wasHuman=false;held={}; active.fill(-1); velocity.fill(0); previousMode=-1; previousFlags=-1;}
  void releaseResources() override{for(auto& n:sounding)n.store(-1); }
  bool isBusesLayoutSupported(const BusesLayout& l) const override{return l.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
  void getStateInformation(juce::MemoryBlock& b) override{if(auto x=params.copyState().createXml())copyXmlToBinary(*x,b);}
@@ -63,6 +73,23 @@ public:
   auto val=[&](const char* id){return params.getRawParameterValue(id)->load();};
   bool human=val("human")>.5f && val("organic")<=.5f; auto preset=Performance::presets[int(val("preset"))];
   int block=audio.getNumSamples();
+  const float attackMix=val("attackmix");
+  bbv::JazzProfile activeJazzProfile{};
+  const bool adaptive=val("jazzattack")>.5f && count==4 && attackMix>0.f && bbv::jazzProfile(int(val("preset")),activeJazzProfile);
+  const bool protectVelocity=val("velprotect")>.5f;
+  std::array<bool,4> attackOn{};
+  std::array<float,4> attackTrim{};
+  for(int i=0;i<4;++i){
+   auto id=juce::String(i);
+   attackOn[i]=params.getRawParameterValue("attackon"+id)->load()>.5f;
+   attackTrim[i]=params.getRawParameterValue("attacktrim"+id)->load();
+  }
+  if(!adaptive)velocityContext.reset();
+  int batchSum=0,batchCount=0;
+  auto finishBatch=[&](int pos){
+   if(adaptive && batchCount>0)velocityContext.observe(batchSum/batchCount,clock+pos);
+   batchSum=0;batchCount=0;
+  };
   auto update=[&](int pos){
    std::array<int,16> desired; desired.fill(-1); std::array<int,16> notes{}; int n=0;
    for(int k=127;k>=0 && n<std::min(count,16-first);--k)if(held[k])notes[n++]=k;
@@ -118,7 +145,22 @@ public:
      }while(std::next_permutation(order.begin(),order.begin()+n));
     }
    }
-   auto start=[&](int c){if(human)perf.start(c,preset.rate);int v=velocity[desired[c]]; if(!v){for(int k=0;k<128;++k)if(held[k] && k%12==desired[c]%12){v=velocity[k];break;}} out.addEvent(juce::MidiMessage::noteOn(c+1,desired[c],(juce::uint8)(v?v:80)),pos);};
+   auto start=[&](int c){
+    if(human)perf.start(c,preset.rate);
+    const int player=c-first;
+    const bool adaptivePlayer=adaptive && player>=0 && player<4 && attackOn[player];
+    int v=velocity[desired[c]];
+    if(!v || (adaptivePlayer && !held[desired[c]])){
+     v=0;for(int k=0;k<128;++k)if(held[k] && k%12==desired[c]%12){v=velocity[k];break;}
+    }
+    if(!v)v=80;
+    if(adaptivePlayer){
+     const bool solo=std::count_if(desired.begin(),desired.end(),[](int x){return x>=0;})==1;
+     v=bbv::adaptiveVelocity(v,int(val("preset")),player,solo,attackMix,attackTrim[player],
+                             protectVelocity,velocityContext,attackRng.random()*val("amount"));
+    }
+    out.addEvent(juce::MidiMessage::noteOn(c+1,desired[c],(juce::uint8)v),pos);
+   };
    // Same-channel note-on before old note-off permits monophonic legato.
    for(int c=0;c<16;++c)if(active[c]!=desired[c] && active[c]>=0 && desired[c]>=0 && legato)start(c);
    for(int c=0;c<16;++c)if(active[c]!=desired[c] && active[c]>=0)out.addEvent(juce::MidiMessage::noteOff(c+1,active[c]),pos);
@@ -128,12 +170,12 @@ public:
   if(mode!=previousMode||count!=previousCount||first!=previousFirst||fill!=previousFill||flags!=previousFlags){update(0);previousMode=mode;previousCount=count;previousFirst=first;previousFill=fill;previousFlags=flags;}
   auto advance=[&](int pos){if(deadline>=0 && deadline<clock+block && deadline<=clock+pos){int at=int(std::max<int64_t>(0,deadline-clock));deadline=-1;update(at);}};
   int pending=-1;
-  for(const auto meta:midi){auto m=meta.getMessage();int pos=meta.samplePosition;if(pending>=0 && pos!=pending){update(pending);pending=-1;} advance(pos);
-   if(m.isNoteOn()){latest=m.getNoteNumber();held[m.getNoteNumber()]=true; if(lead && std::count(held.begin(),held.end(),true)==2)deadline=clock+pos+int64_t(sampleRate*val("overlap")/1000);velocity[m.getNoteNumber()]=m.getVelocity();pending=pos;}
+  for(const auto meta:midi){auto m=meta.getMessage();int pos=meta.samplePosition;if(pending>=0 && pos!=pending){velocityContext.expire(clock+pending,sampleRate);update(pending);finishBatch(pending);pending=-1;} advance(pos);
+   if(m.isNoteOn()){latest=m.getNoteNumber();held[m.getNoteNumber()]=true; if(lead && std::count(held.begin(),held.end(),true)==2)deadline=clock+pos+int64_t(sampleRate*val("overlap")/1000);velocity[m.getNoteNumber()]=m.getVelocity();if(adaptive){batchSum+=m.getVelocity();++batchCount;}pending=pos;}
    else if(m.isNoteOff()){held[m.getNoteNumber()]=false;if(std::count(held.begin(),held.end(),true)<2)deadline=-1;pending=pos;}
-   else if(m.isAllNotesOff()||m.isAllSoundOff()){held.fill(false);deadline=-1;pending=pos;}
+   else if(m.isAllNotesOff()||m.isAllSoundOff()){held.fill(false);deadline=-1;velocityContext.reset();batchSum=0;batchCount=0;pending=pos;}
    else if(m.isController()||m.isPitchWheel()||m.isChannelPressure()){for(int c=first;c<std::min(16,first+count);++c){auto copy=m;copy.setChannel(c+1);out.addEvent(copy,pos);}}
-  } if(pending>=0)update(pending); if(block>0)advance(block-1);
+  } if(pending>=0){velocityContext.expire(clock+pending,sampleRate);update(pending);finishBatch(pending);} if(block>0)advance(block-1);
   if(block>0){for(int c=0;c<16;++c){if(human && active[c]>=0){float pitch=perf.tick(c,float(block/sampleRate),preset.cents*val("cents"),preset.depth*val("depth"),val("onset")/1000,val("amount"));out.addEvent(juce::MidiMessage::pitchWheel(c+1,Performance::bend(pitch,val("bendrange"))),block-1);}else if(wasHuman)out.addEvent(juce::MidiMessage::pitchWheel(c+1,8192),block-1);}} wasHuman=human;
   for(int i=0;i<4;++i)sounding[i].store(first+i<16?active[first+i]:-1);
   clock+=block;midi.swapWith(out);
@@ -183,6 +225,7 @@ private:
   }
  }
 
+ bbv::VelocityContext velocityContext; Performance attackRng;
  Performance perf; double sampleRate=44100; int64_t clock=0,deadline=-1; int latest=-1; bool wasHuman=false;
  std::array<bool,128> held{}; std::array<int,128> velocity{}; std::array<int,16> active{}; juce::MidiBuffer out; int previousMode=-1,previousCount=-1,previousFirst=-1; bool previousFill=false; int previousFlags=-1;
 };

@@ -1,3 +1,60 @@
+# Big Band Voicer v0.3.4 – Jazz Adaptive Attack (experimental source)
+Based on the uploaded BigBandVoicer-0.3.3.zip. This is stage 1 of the performance engine.
+The VST3 manufacturer code, plugin code and PRODUCT_NAME are unchanged intentionally
+(the host may still display “v0.3.3 Organic CC”). CMake project version is 0.3.4.
+Back up the working VST3 and FLP before installing; use a separate test project.
+Do not install two builds with the same plugin identity concurrently.
+
+## New controls (all appended to the existing parameter layout)
+- Jazz adaptive attack (Vel. Hard): OFF by default; active only for four-voice configuration,
+  supported jazz presets and nonzero strength.
+- Adaptive attack strength: blends original incoming velocity with calibrated attack mapping.
+- Soft-context velocity outlier protection: rolling 12 input event-group averages; after four
+  groups, compresses upper outliers in a soft/medium context. Not an intent classifier.
+- Per-player adaptive attack switch and attack time multiplier: 0.5–1.5, default 1.
+- New presets appended: Cool Jazz, Fast Swing, Modern Big Band. Prior preset indices preserved;
+  host automation that stores normalized preset selection may need verification.
+
+## Calibration and assumptions
+JazzAttack.h contains separate instrument profiles and the measured Alto 0 Flat Vel. Hard,
+Attack Start 2 velocity-to-RMS-rise curve. Tenor and baritone inherit the Alto curve unchanged
+as an explicit unvalidated estimate. Instrument trim is not a measured correction.
+Jazz style attack ranges are provisional musical choices informed by the research,
+not established statistical style constants or orchestra-specific measurements.
+Solo is defined as exactly one sounding desired voice; otherwise ensemble.
+The current engine changes only velocities on newly started notes; unchanged notes stay held.
+No added note delay, note length, CC, pitch bend, expression or articulation commands.
+The existing Organic.h and 24 CC timer/bridge remain unchanged.
+The historic Organic rate normalization is not verified against actual SWAM range;
+the next stage must verify that before applying new calibrated CC profiles.
+Old pitch humanizer is not redesigned; leave it off for comparison.
+The offline loopMIDI automation path is unchanged and is not proven sample accurate.
+
+## FL Studio test
+1. Create a separate branch v0.3.4 and upload contents at repository root, including .github/workflows.
+2. Run the existing Windows VST3 workflow; it now also builds and runs JazzAttackTests.
+3. Back up the installed VST3 bundle, close FL, replace bundle, reopen and rescan if necessary.
+4. Open a copy of the stable FL project / Patcher. Keep note output port 10, bigband
+   input port 50 and the existing Python Bridge v3 unchanged.
+5. For controlled attack comparison set the saxes to Vel. Hard, Attack Start 2.
+   Keep the same manual Expression. Turn Organic and pitch humanizer OFF temporarily
+   to isolate the new function. Do not overwrite the stable preset.
+6. Verify existing routing with Jazz adaptive attack OFF.
+7. Turn it ON, strength 1, all player trims 1. Compare same MIDI phrase with
+   Jazz Ballad and Fast Swing. Then use strength 0.7 and try isolated hard accents.
+8. Test held common tones and Lead mode. Restore Organic and confirm all 24 CCs still work.
+9. Use the per-player OFF switch or disable the feature to compare with legacy behavior.
+
+## Build and verification limits
+The new standalone C++ unit test was compiled and run successfully with g++ C++17.
+Full JUCE/Windows VST3 compilation and FL Studio host regression have NOT been performed here.
+Source code is not an installed binary. The included historical research JSON files record
+prior analyses; they were not re-derived from all audio in this implementation turn.
+Next steps: calibrated CC depth/rate and dynamic pitch, release/attack-start routing,
+sample-clock MIDI scheduling, explicit articulation commands and keyswitches.
+No new bridge or Patcher wiring in this stage.
+
+## Previous documentation (historical)
 # v0.3.2.2 Direct MIDI Test
 
 Windows diagnostic: create a loopMIDI port named `bigband` before enabling CC20 TEST. The plugin opens that exact device (case insensitive), retrying once per second if unavailable. A message-thread timer sends only channel 1 CC20, a 3-second triangle sweep, even with transport stopped while the host services timers. No notes are sent to loopMIDI. Disable the test to close the device. If the device is recreated, toggle the test off/on. Use only one test instance.

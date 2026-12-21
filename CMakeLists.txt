@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(BigBandVoicer VERSION 0.3.3 LANGUAGES C CXX)
+project(BigBandVoicer VERSION 0.3.4 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.6 GIT_SHALLOW TRUE)
@@ -8,3 +8,5 @@ juce_add_plugin(BigBandVoicer COMPANY_NAME "Prof Keyz" PLUGIN_MANUFACTURER_CODE 
 target_sources(BigBandVoicer PRIVATE Plugin.cpp)
 target_compile_definitions(BigBandVoicer PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(BigBandVoicer PRIVATE juce::juce_audio_devices juce::juce_audio_utils juce::juce_recommended_config_flags)
+
+add_executable(JazzAttackTests EXCLUDE_FROM_ALL tests/JazzAttackTests.cpp)
