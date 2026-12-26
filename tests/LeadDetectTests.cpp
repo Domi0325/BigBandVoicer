@@ -41,10 +41,53 @@ static void position(){ for(int sec=0;sec<8;++sec) for(int role=0;role<sections[
         const auto m=r.mark(); r.play(1000*ms,{-B4,C5}); r.play(2000*ms,{-C5,A4}); CHECK(r.others(m,L)==0); r.play(3000*ms,{-A4,-C4,-E4,-G4}); CHECK(r.count()==0); }
     where="baritone lead with harmony above"; { auto s=base(4); s.leadRole=4; s.position=HarmonyPosition::Above; Rig r(s); r.play(0,{C4,E4,G4,B4}); for(int i=0;i<kPlayers;++i) if(i!=B1&&r.p(i)>=0) CHECK(r.p(i)>r.p(B1)); } }
 static void stress(){ for(uint32_t seed=1;seed<=6000;++seed){ where="stress seed "+std::to_string(seed); std::mt19937 q(seed); auto rnd=[&](int n){return int(q()%uint32_t(n));};
-        auto mk=[&]{ EngineSettings s; s.section=rnd(8); s.sustain=rnd(3)>0; s.lead=rnd(5)>0; s.detect=rnd(4)>0; s.strategy=LeadStrategy(rnd(5)); s.leadInputChannel=rnd(3); s.splitNote=50+rnd(30); s.splitBelow=rnd(2); s.leadRole=rnd(6); s.mode=rnd(4); s.style=rnd(4); s.fill=rnd(4)>0; s.smart=rnd(2); s.legato=rnd(2); s.range=rnd(5)>0; s.retrigger=rnd(4)>0; s.soloLead=rnd(4)==0; s.leadOverlap=rnd(2)*rnd(48000); s.settle=rnd(2)*rnd(1440); s.chordWindow=rnd(7200); s.simultaneous=720; s.melodyMemory=96000; s.minChord=2+rnd(5); s.position=HarmonyPosition(rnd(4)); return s; };
+        auto mk=[&]{ EngineSettings s; s.section=rnd(8); s.sustain=rnd(3)>0; s.lead=rnd(5)>0; s.detect=rnd(4)>0; s.strategy=LeadStrategy(rnd(6)); s.leadInputChannel=rnd(3); s.splitNote=50+rnd(30); s.splitBelow=rnd(2); s.leadRole=rnd(6); s.mode=rnd(4); s.style=rnd(4); s.fill=rnd(4)>0; s.smart=rnd(2); s.legato=rnd(2); s.range=rnd(5)>0; s.retrigger=rnd(4)>0; s.soloLead=rnd(4)==0; s.leadOverlap=rnd(2)*rnd(48000); s.settle=rnd(2)*rnd(1440); s.chordWindow=rnd(7200); s.simultaneous=720; s.melodyMemory=96000; s.minChord=2+rnd(5); s.position=HarmonyPosition(rnd(4)); return s; };
         Rig r(mk()); std::multiset<std::pair<int,int>> held; int64_t t=0;
         for(int i=0;i<150;++i){ t+=rnd(3)?rnd(400):rnd(20000); r.at(t); const int kind=rnd(30); if(kind==0) r.set(mk()); else if(kind==1){ r.e.allOff(t); r.drain(); CHECK(r.count()==0); held.clear(); }
             else { const int n=1+rnd(5); for(int j=0;j<n;++j){ const int ch=rnd(4)?0:rnd(3); if(!held.empty()&&rnd(2)){ auto it=held.begin(); std::advance(it,rnd(int(held.size()))); r.e.noteOff(it->first,it->second); held.erase(it); } else { const int k=rnd(20)?44+rnd(40):rnd(128); r.e.noteOn(ch,k,1+rnd(127)); held.insert({ch,k}); } } r.e.commit(t); r.drain(); }
             const auto& c=r.e.settings(); if(c.lead){ int leads=0; for(int k=0;k<256;++k) leads+=r.e.role(k)==VoiceEngine::Role::Lead; CHECK(leads<=1); CHECK((r.e.leadKey()>=0)==(leads==1)); } }
         for(auto& h:held) r.e.noteOff(h.first,h.second); r.e.commit(++t); r.drain(); r.at(t+200000); CHECK(r.count()==0); auto s=base(); r.set(s); r.play(t+300000,{C4,E4,G4,C5}); CHECK(r.count()==4); r.play(t+400000,{-C4,-E4,-G4,-C5}); CHECK(r.count()==0); } }
-int main(){ solo(); chords(); overHarmony(); rules(); position(); stress(); std::printf("LeadDetect: %d checks, %d failures\n",checks,failures); return failures!=0; }
+
+static void pianist(){
+    for(int sec=0;sec<8;++sec) for(int role=0;role<sections[size_t(sec)].count;++role){
+        auto s=base(sec,LeadStrategy::Pianist); s.leadRole=role; s.leadOverlap=800*ms;
+        for(int fill=0;fill<2;++fill){
+            s.fill=fill; Rig r(s); int L=lp(r);
+            where="pianist: held upper note, lower chord arrives";
+            r.play(0,{B4}); auto m=r.mark();
+            r.play(500*ms,{G4}); r.play(508*ms,{E4}); r.play(515*ms,{C4});
+            CHECK(r.e.leadKey()==B4); CHECK(r.events(m,L)==0);
+            CHECK(r.e.role(G4)==R::Harmony&&r.e.role(E4)==R::Harmony&&r.e.role(C4)==R::Harmony);
+            r.at(1400*ms); CHECK(r.e.leadKey()==B4); CHECK(r.events(m,L)==0);
+            where="pianist: ascending and descending lead over fixed chord";
+            m=r.mark(); r.play(1500*ms,{C5}); CHECK(r.e.leadKey()==C5);
+            r.play(1700*ms,{-B4}); CHECK(r.others(m,L)==0);
+            r.play(2000*ms,{B4}); CHECK(r.e.leadKey()==C5); CHECK(r.others(m,L)==0);
+            r.play(2400*ms,{-C5}); CHECK(r.e.leadKey()==B4); CHECK(r.others(m,L)==0);
+            r.at(3000*ms); CHECK(r.others(m,L)==0);
+            where="pianist: lower chord change does not touch top";
+            m=r.mark(); r.play(3100*ms,{-E4,F4}); CHECK(r.e.leadKey()==B4); CHECK(r.events(m,L)==0);
+            r.play(4000*ms,{-B4,-F4,-C4,-G4}); r.at(5000*ms); CHECK(r.count()==0);
+            where="pianist: chord from rest";
+            r.play(6000*ms,{C4,E4,G4,B4}); CHECK(r.e.leadKey()==B4);
+            CHECK(r.count()==(fill?sections[size_t(sec)].count:std::min(4,sections[size_t(sec)].count)));
+            r.play(7000*ms,{-C4,-E4,-G4,-B4}); CHECK(r.count()==0);
+        }
+    }
+    where="pianist: isolated descending legato waits for old upper release";
+    { auto s=base(0,LeadStrategy::Pianist); Rig r(s); r.play(0,{C5}); r.play(500*ms,{B4});
+      CHECK(r.e.leadKey()==C5); CHECK(r.count()==1); r.play(700*ms,{-C5});
+      CHECK(r.e.leadKey()==B4); CHECK(r.count()==1); r.play(900*ms,{-B4}); CHECK(r.count()==0); }
+    where="pianist: descending overlap entire new chord";
+    { auto s=base(3,LeadStrategy::Pianist); s.fill=false; Rig r(s);
+      r.play(0,{C4,E4,G4,B4}); r.play(1000*ms,{La3,D4,F4,A4});
+      CHECK(r.e.leadKey()==B4); r.play(1030*ms,{-C4,-E4,-G4,-B4}); CHECK(r.e.leadKey()==A4);
+      r.play(1500*ms,{-La3,-D4,-F4,-A4}); CHECK(r.count()==0); }
+    where="pianist: new chord entirely below old harmony top";
+    { auto s=base(3,LeadStrategy::Pianist); s.fill=false; Rig r(s);
+      r.play(0,{C4,E4,G4,B4}); r.play(1000*ms,{E3,G3,La3,B3});
+      CHECK(r.e.leadKey()==B4); r.play(1030*ms,{-C4,-E4,-G4,-B4}); CHECK(r.e.leadKey()==B3);
+      r.play(1500*ms,{-E3,-G3,-La3,-B3}); CHECK(r.count()==0); }
+}
+
+int main(){ pianist(); solo(); chords(); overHarmony(); rules(); position(); stress(); std::printf("LeadDetect: %d checks, %d failures\n",checks,failures); return failures!=0; }

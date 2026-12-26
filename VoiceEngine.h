@@ -22,7 +22,7 @@ namespace bbv {
 // How the melody key is found. Independent of which instrument plays it.
 // KeyboardSplit and InputChannel need no musical guess. HighestHeld without
 // 'detect' is the exact v0.3.5a rule set; everything else uses classifyDetect().
-enum class LeadStrategy : int { HighestHeld=0, KeyboardSplit=1, InputChannel=2, LowestHeld=3, Intelligent=4 };
+enum class LeadStrategy : int { HighestHeld=0, KeyboardSplit=1, InputChannel=2, LowestHeld=3, Intelligent=4, Pianist=5 };
 // Octave placement of newly struck harmony relative to the sounding lead.
 enum class HarmonyPosition : int { Auto=0, Above=1, Below=2, Around=3 };
 
@@ -247,7 +247,7 @@ private:
     std::array<int64_t,128> vacatedAt=never(); // harmony keys let go since the chord was last complete
     static std::array<int64_t,128> never(){ std::array<int64_t,128> a{}; a.fill(-1); return a; }
     void completeChord(){ chordSize=harmonyCount(); vacatedAt.fill(-1); }
-    bool detecting() const { return cfg.detect || cfg.strategy==LeadStrategy::LowestHeld || cfg.strategy==LeadStrategy::Intelligent; }
+    bool detecting() const { return cfg.detect || cfg.strategy==LeadStrategy::Pianist || cfg.strategy==LeadStrategy::LowestHeld || cfg.strategy==LeadStrategy::Intelligent; }
     bool explicitStrategy() const { return cfg.strategy==LeadStrategy::KeyboardSplit || cfg.strategy==LeadStrategy::InputChannel; }
     int keyIndex(int channel,int pitch) const { return cfg.strategy==LeadStrategy::InputChannel && channel==cfg.leadInputChannel ? pitch+128 : pitch; }
     void relayer(){
@@ -293,6 +293,7 @@ private:
                 else { if(lead>=0){ keys[size_t(lead)].role=Role::Suspended; keys[size_t(lead)].deadline=-1; } setLead(fresh[i]); } }
             return;
         }
+        if(cfg.strategy==LeadStrategy::Pianist){ classifyPianist(fresh,n,t); return; }
         if(detecting()){ classifyDetect(fresh,n,t); return; }
         const bool gesture=n>=2 || (lastStrike>=0 && t-lastStrike<=cfg.chordWindow);
         lastStrike=t;
@@ -403,6 +404,101 @@ private:
         // crossing legato? Wait only for the chord window, not for the tolerance.
         auto& key=keys[size_t(k)]; key.role=Role::Pending; key.deadline=t+cfg.chordWindow;
     }
+
+    // v0.3.8a: pianist's top voice. A lower key must never steal a
+    // held upper melody. Separate instrument selection from input pitch.
+    // Ambiguous descending overlap is resolved on the old lead's release;
+    // a simultaneous/rolled chord or a lower inner voice updates harmony only.
+    void classifyPianist(const int* fresh,int n,int64_t t){
+        if(gestureStart<0 || t-gestureStart>cfg.chordWindow){
+            gestureStart=t;
+            gestureFromRest=true;
+            for(auto& k:keys){ gestureFromRest&=!k.held || k.role==Role::None; k.gesture=false; }
+        }
+        for(int i=0;i<n;++i){ auto& k=keys[size_t(fresh[i])]; k.gesture=true; k.late=false; }
+        const int old=lead;
+        const int top=fresh[0];
+        // An existing harmony key is not a new melody strike. If the lead
+        // is resting and a lower inner note arrives, keep the lead resting.
+        if(lead<0){
+            if(top>harmonyTop() || harmonyCount()==0) setLead(top);
+        } else if(top>lead){
+            takeLead(top,t);
+        }
+        int group=0, below=0;
+        for(int i=0;i<128;++i) if(keys[size_t(i)].held && keys[size_t(i)].gesture){
+            ++group; below+=i!=lead;
+        }
+        const bool leadInGroup=lead>=0 && keys[size_t(lead)].gesture;
+        const bool chordGesture=group>=cfg.minChord &&
+            (n>=2 || gestureFromRest || (below>=2 && !leadInGroup)
+             || (leadInGroup && below>=2));
+        if(chordGesture){
+            for(int i=0;i<128;++i){
+                auto& k=keys[size_t(i)];
+                if(k.held && k.gesture && i!=lead && k.role!=Role::Harmony
+                   && (lead<0 || i<lead)) setHarmony(i);
+            }
+            // A new lower chord can overlap the old melody. Remember only
+            // its highest candidate; promote only if it is the highest remaining backing key.
+            if(old==lead && lead>=0 && !leadInGroup){
+                for(int i=127;i>=0;--i){
+                    auto& k=keys[size_t(i)];
+                    if(i<lead && k.held && k.gesture && k.role==Role::Harmony){ k.late=true; break; }
+                }
+            }
+            completeChord();
+        }
+        for(int j=0;j<n;++j){
+            const int i=fresh[j]; auto& k=keys[size_t(i)];
+            if(i==lead || k.role==Role::Harmony) continue;
+            if(lead<0 || (harmonyCount()>0 && (i<=harmonyTop() || replaces(i,t)))){
+                setHarmony(i);
+            } else {
+                // A lower note above the backing voices could be the next
+                // melody or an extra chord tone. Do not retrigger anything
+                // before the old upper key ends or the tolerance expires.
+                k.role=Role::Pending; k.deadline=t+cfg.leadOverlap;
+            }
+        }
+        // A new top note inside a confirmed chord gesture makes the earlier
+        // top part of that chord. Outside it, the old melody is suspended.
+        if(old>=0 && old!=lead && chordGesture && keys[size_t(old)].held
+           && keys[size_t(old)].gesture && keys[size_t(old)].role!=Role::Harmony
+           && old<lead) setHarmony(old);
+    }
+    void expirePianist(int i){
+        auto& k=keys[size_t(i)];
+        if(k.role!=Role::Pending && k.role!=Role::Suspended) return;
+        // An expired key above the lead must never become an inner voice.
+        if(lead<0 || i>lead) return;
+        if(harmonyCount()>0){ setHarmony(i); return; }
+        int ready=lead>=0;
+        for(int j=0;j<128;++j){ const auto& x=keys[size_t(j)];
+            ready+=x.held && (x.role==Role::Pending || x.role==Role::Suspended) && x.deadline<0 && j<lead;
+        }
+        if(ready>=cfg.minChord) for(int j=0;j<128;++j){
+            auto& x=keys[size_t(j)];
+            if(x.held && (x.role==Role::Pending || x.role==Role::Suspended) && x.deadline<0 && j<lead) setHarmony(j);
+        }
+    }
+    void promotePianist(bool vacated,uint32_t oldToken,int64_t t){
+        // Only undecided melody candidates can resume; established
+        // accompaniment must not jump to the lead during a melody rest.
+        for(int i=127;i>=0;--i){
+            auto& k=keys[size_t(i)];
+            if(k.held && (k.role==Role::Pending || k.role==Role::Suspended)
+                && i>harmonyTop()){ setLead(i); return; }
+        }
+        const int edge=harmonyTop();
+        if(vacated && edge>=0){
+            auto& k=keys[size_t(edge)];
+            if(k.late && k.token>oldToken && t-k.time<=cfg.leadOverlap){
+                setLead(edge); dirty=true; dirtyStrike=true;
+            }
+        }
+    }
+
     void expireDetect(int i){
         auto& k=keys[size_t(i)]; const int harmony=harmonyCount();
         if(k.role==Role::Pending){ const int before=chordSize; setHarmony(i); k.late=true; chordSize=before; return; }
@@ -426,6 +522,7 @@ private:
     void expire(int i){
         auto& k=keys[size_t(i)];
         if(!k.held) return;
+        if(cfg.lead && cfg.strategy==LeadStrategy::Pianist){ expirePianist(i); return; }
         if(cfg.lead && detecting() && !explicitStrategy()){ expireDetect(i); return; }
         const bool room=harmonyCount()<seatCount();
         if(k.role==Role::Suspended){ if(room) setHarmony(i); }
@@ -433,6 +530,7 @@ private:
     }
     // The lead key was released and nothing new replaced it.
     void promote(bool vacated,uint32_t oldToken,int64_t t){
+        if(cfg.strategy==LeadStrategy::Pianist){ promotePianist(vacated,oldToken,t); return; }
         if(detecting() && !explicitStrategy()){ promoteDetect(vacated,oldToken,t); return; }
         for(int i=kKeys-1;i>=0;--i){ auto& k=keys[size_t(i)]; if(k.held && (k.role==Role::Suspended||k.role==Role::Pending)){ setLead(i); return; } }
         if(!vacated || cfg.strategy!=LeadStrategy::HighestHeld || harmonyCount()!=1) return;

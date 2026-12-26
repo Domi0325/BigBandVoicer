@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
-project(BigBandVoicer VERSION 0.3.8 LANGUAGES C CXX)
-set(BBV_VERSION "0.3.8")
+project(BigBandVoicer VERSION 0.3.8.1 LANGUAGES C CXX)
+set(BBV_VERSION "0.3.8a")
 # Every milestone has its own TEST identity, so test builds never replace each
 # other or the working plugin. Do not reuse BbT5 (v0.3.5a TEST).
-set(BBV_TEST_CODE BbT8)
-set(BBV_TEST_NAME "Big Band Voicer 038 TEST")
+set(BBV_TEST_CODE BT8a)
+set(BBV_TEST_NAME "Big Band Voicer 038a TEST")
 set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.6 GIT_SHALLOW TRUE)

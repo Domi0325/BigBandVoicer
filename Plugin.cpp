@@ -98,7 +98,7 @@ public:
   flag("bypdyn","Bypass: lead / ensemble dynamics");
   // v0.3.7 lead instrument, melody rule, chord detection, harmony position
   p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"leadinst",1},"Lead instrument",juce::StringArray{"By Lead voice number","Soprano 1","Alto 1","Alto 2","Alto 3","Tenor 1","Tenor 2","Baritone 1"},0));
-  p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"melody",1},"Melody note",juce::StringArray{"Highest note","Lowest note","Intelligent (heuristic)","Keyboard split","Separate MIDI channel"},0));
+  p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"melody",1},"Melody note",juce::StringArray{"Highest note","Lowest note","Intelligent (heuristic)","Keyboard split","Separate MIDI channel","Pianist (top voice lock)"},0));
   p.add(std::make_unique<juce::AudioParameterInt>(juce::ParameterID{"splitnote",1},"Keyboard split note",0,127,72,juce::AudioParameterIntAttributes().withStringFromValueFunction([](int v,int){return juce::MidiMessage::getMidiNoteName(v,true,true,5);}).withValueFromStringFunction(noteFromText)));
   flag("splitbelow","Lead plays below the split");
   p.add(std::make_unique<juce::AudioParameterInt>(juce::ParameterID{"leadchannel",1},"Lead MIDI input channel",1,16,2));
@@ -412,10 +412,11 @@ private:
   if(raw("bypvoicing")>.5f){s.mode=0;s.style=0;s.fill=false;}
   s.retrigger=raw("retrigger")>.5f; s.soloLead=raw("lead")>.5f; s.soloOverlap=samples(raw("overlap"));
   s.leadOverlap=samples(raw("leadoverlap")); s.settle=samples(raw("settlems")); s.chordWindow=samples(35.f);
-  constexpr bbv::LeadStrategy rules[]={bbv::LeadStrategy::HighestHeld,bbv::LeadStrategy::LowestHeld,bbv::LeadStrategy::Intelligent,bbv::LeadStrategy::KeyboardSplit,bbv::LeadStrategy::InputChannel};
+  constexpr bbv::LeadStrategy rules[]={bbv::LeadStrategy::HighestHeld,bbv::LeadStrategy::LowestHeld,bbv::LeadStrategy::Intelligent,bbv::LeadStrategy::KeyboardSplit,bbv::LeadStrategy::InputChannel,bbv::LeadStrategy::Pianist};
   s.strategy=rules[int(raw("melody"))]; s.splitNote=int(raw("splitnote")); s.splitBelow=raw("splitbelow")>.5f; s.leadInputChannel=int(raw("leadchannel"))-1;
   s.position=bbv::HarmonyPosition(int(raw("harmonypos"))); s.minChord=int(raw("minchord")); s.simultaneous=samples(15.f); s.melodyMemory=samples(2000.f);
-  s.detect=raw("detect")>.5f && raw("bypdetect")<.5f;
+  if(s.strategy==bbv::LeadStrategy::Pianist && raw("bypdetect")>.5f) s.strategy=bbv::LeadStrategy::HighestHeld;
+  s.detect=(raw("detect")>.5f || s.strategy==bbv::LeadStrategy::Pianist) && raw("bypdetect")<.5f;
   if(s.detect){s.leadOverlap=samples(raw("legatotol"));s.chordWindow=samples(raw("chordwin"));}
   s.ranges[bbv::S1]={int(raw("sopranolow")),int(raw("sopranohigh"))};
   return s;
@@ -547,8 +548,8 @@ public:
   s<<"\n";
   for(int i=0;i<cfg.count;++i){const int p=cfg.players[size_t(i)];const int note=int(sounding[size_t(p)].load()&255u)-1;
    s<<bbv::playerCode[size_t(p)]<<" ch"<<(p+1)<<": "<<(note<0?juce::String("-"):juce::MidiMessage::getMidiNoteName(note,true,true,5))<<(sectionMode&&leadOn&&shownLead.load()==p?" LEAD":"")<<(i+1<cfg.count?"    ":"\n");}
-  if(leadOn){static const char* rules[]={"highest note","lowest note","intelligent (heuristic)","keyboard split","separate MIDI channel"};
-   s<<"Lead: "<<bbv::playerProfiles[size_t(std::max(0,shownLead.load()))].name<<", melody = "<<rules[int(now("melody"))]<<(now("detect")>.5f&&now("bypdetect")<.5f?", chord detection on":"");
+  if(leadOn){static const char* rules[]={"highest note","lowest note","intelligent (heuristic)","keyboard split","separate MIDI channel","pianist (top voice lock)"};
+   s<<"Lead: "<<bbv::playerProfiles[size_t(std::max(0,shownLead.load()))].name<<", melody = "<<rules[int(now("melody"))]<<((now("detect")>.5f||int(now("melody"))==5)&&now("bypdetect")<.5f?", chord detection on":"");
    if(const int m=int(now("leadinst")))if(!(bbv::sectionMask(section)>>bbv::leadMenu[size_t(m-1)]&1u))s<<"  ("<<bbv::playerProfiles[size_t(bbv::leadMenu[size_t(m-1)])].name<<" is not in "<<cfg.name<<", stand-in plays)";
    s<<"\n";}
   s<<"Attack curve: Alto 1 measured, all others ESTIMATED from Alto 1.  Soprano range ESTIMATED.";
