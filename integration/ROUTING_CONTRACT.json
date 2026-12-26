@@ -1,0 +1,639 @@
+{
+  "status": "proposal for implementation; old CCs preserved; new notes and CC not yet wired/tested",
+  "patcher_target": "BBV MIDI TEST",
+  "note_wrapper_output_port": 10,
+  "loopmidi_device": "bigband",
+  "fl_bridge_input_port": 50,
+  "controller_midi_channel": 1,
+  "players": [
+    {
+      "id": "A1",
+      "channel": 1,
+      "prefix": "altosax"
+    },
+    {
+      "id": "T1",
+      "channel": 2,
+      "prefix": "tenorsax1"
+    },
+    {
+      "id": "T2",
+      "channel": 3,
+      "prefix": "tenorsax2"
+    },
+    {
+      "id": "B1",
+      "channel": 4,
+      "prefix": "braisax"
+    },
+    {
+      "id": "A2",
+      "channel": 5,
+      "prefix": "altosax2"
+    },
+    {
+      "id": "A3",
+      "channel": 6,
+      "prefix": "altosax3"
+    },
+    {
+      "id": "S1",
+      "channel": 7,
+      "prefix": "sopranosax1"
+    }
+  ],
+  "configurations_high_to_low": {
+    "ATTB": [
+      "A1",
+      "T1",
+      "T2",
+      "B1"
+    ],
+    "AATB": [
+      "A1",
+      "A2",
+      "T1",
+      "B1"
+    ],
+    "SATB": [
+      "S1",
+      "A1",
+      "T1",
+      "B1"
+    ],
+    "AATTB": [
+      "A1",
+      "A2",
+      "T1",
+      "T2",
+      "B1"
+    ],
+    "SATTB": [
+      "S1",
+      "A1",
+      "T1",
+      "T2",
+      "B1"
+    ],
+    "SAATB": [
+      "S1",
+      "A1",
+      "A2",
+      "T1",
+      "B1"
+    ],
+    "SAATTB": [
+      "S1",
+      "A1",
+      "A2",
+      "T1",
+      "T2",
+      "B1"
+    ],
+    "AAATTB": [
+      "A1",
+      "A2",
+      "A3",
+      "T1",
+      "T2",
+      "B1"
+    ]
+  },
+  "controllers": [
+    {
+      "player": "A1",
+      "note_channel": 1,
+      "group": "vibrato_depth",
+      "surface_label": "altosax - vib. depth",
+      "label_found_in_fst": true,
+      "cc": 20,
+      "status": "existing"
+    },
+    {
+      "player": "T1",
+      "note_channel": 2,
+      "group": "vibrato_depth",
+      "surface_label": "tenorsax1 - vib. depth",
+      "label_found_in_fst": true,
+      "cc": 21,
+      "status": "existing"
+    },
+    {
+      "player": "T2",
+      "note_channel": 3,
+      "group": "vibrato_depth",
+      "surface_label": "tenorsax2 - vib. depth",
+      "label_found_in_fst": true,
+      "cc": 22,
+      "status": "existing"
+    },
+    {
+      "player": "B1",
+      "note_channel": 4,
+      "group": "vibrato_depth",
+      "surface_label": "braisax - vib. depth",
+      "label_found_in_fst": true,
+      "cc": 23,
+      "status": "existing"
+    },
+    {
+      "player": "A2",
+      "note_channel": 5,
+      "group": "vibrato_depth",
+      "surface_label": "altosax2 - vib. depth",
+      "label_found_in_fst": true,
+      "cc": 44,
+      "status": "proposed"
+    },
+    {
+      "player": "A3",
+      "note_channel": 6,
+      "group": "vibrato_depth",
+      "surface_label": "altosax3 - vib. depth",
+      "label_found_in_fst": true,
+      "cc": 45,
+      "status": "proposed"
+    },
+    {
+      "player": "S1",
+      "note_channel": 7,
+      "group": "vibrato_depth",
+      "surface_label": "sopranosax1 - vib. depth",
+      "label_found_in_fst": true,
+      "cc": 46,
+      "status": "proposed"
+    },
+    {
+      "player": "A1",
+      "note_channel": 1,
+      "group": "vibrato_rate",
+      "surface_label": "altosax - vib- rate",
+      "label_found_in_fst": true,
+      "cc": 24,
+      "status": "existing"
+    },
+    {
+      "player": "T1",
+      "note_channel": 2,
+      "group": "vibrato_rate",
+      "surface_label": "tenorsax1 - vib- rate",
+      "label_found_in_fst": true,
+      "cc": 25,
+      "status": "existing"
+    },
+    {
+      "player": "T2",
+      "note_channel": 3,
+      "group": "vibrato_rate",
+      "surface_label": "tenorsax2 - vib- rate",
+      "label_found_in_fst": true,
+      "cc": 26,
+      "status": "existing"
+    },
+    {
+      "player": "B1",
+      "note_channel": 4,
+      "group": "vibrato_rate",
+      "surface_label": "braisax - vib- rate",
+      "label_found_in_fst": true,
+      "cc": 27,
+      "status": "existing"
+    },
+    {
+      "player": "A2",
+      "note_channel": 5,
+      "group": "vibrato_rate",
+      "surface_label": "altosax2 - vib- rate",
+      "label_found_in_fst": true,
+      "cc": 47,
+      "status": "proposed"
+    },
+    {
+      "player": "A3",
+      "note_channel": 6,
+      "group": "vibrato_rate",
+      "surface_label": "altosax3 - vib- rate",
+      "label_found_in_fst": true,
+      "cc": 48,
+      "status": "proposed"
+    },
+    {
+      "player": "S1",
+      "note_channel": 7,
+      "group": "vibrato_rate",
+      "surface_label": "sopranosax1 - vib- rate",
+      "label_found_in_fst": true,
+      "cc": 49,
+      "status": "proposed"
+    },
+    {
+      "player": "A1",
+      "note_channel": 1,
+      "group": "dynamic_pitch",
+      "surface_label": "altosax - dyn. pitch",
+      "label_found_in_fst": true,
+      "cc": 28,
+      "status": "existing"
+    },
+    {
+      "player": "T1",
+      "note_channel": 2,
+      "group": "dynamic_pitch",
+      "surface_label": "tenorsax1 - dyn. pitch",
+      "label_found_in_fst": true,
+      "cc": 29,
+      "status": "existing"
+    },
+    {
+      "player": "T2",
+      "note_channel": 3,
+      "group": "dynamic_pitch",
+      "surface_label": "tenorsax2  26",
+      "label_found_in_fst": true,
+      "cc": 30,
+      "status": "existing"
+    },
+    {
+      "player": "B1",
+      "note_channel": 4,
+      "group": "dynamic_pitch",
+      "surface_label": "braisax - dyn. pitch",
+      "label_found_in_fst": true,
+      "cc": 31,
+      "status": "existing"
+    },
+    {
+      "player": "A2",
+      "note_channel": 5,
+      "group": "dynamic_pitch",
+      "surface_label": "altosax2 - dyn. pitch",
+      "label_found_in_fst": true,
+      "cc": 50,
+      "status": "proposed"
+    },
+    {
+      "player": "A3",
+      "note_channel": 6,
+      "group": "dynamic_pitch",
+      "surface_label": "altosax3 - dyn. pitch",
+      "label_found_in_fst": true,
+      "cc": 51,
+      "status": "proposed"
+    },
+    {
+      "player": "S1",
+      "note_channel": 7,
+      "group": "dynamic_pitch",
+      "surface_label": "sopranosax1 - dyn. pitch",
+      "label_found_in_fst": true,
+      "cc": 52,
+      "status": "proposed"
+    },
+    {
+      "player": "A1",
+      "note_channel": 1,
+      "group": "breath_noise",
+      "surface_label": "altosax - breath noise",
+      "label_found_in_fst": true,
+      "cc": 32,
+      "status": "existing"
+    },
+    {
+      "player": "T1",
+      "note_channel": 2,
+      "group": "breath_noise",
+      "surface_label": "tenorsax1 - breath noise",
+      "label_found_in_fst": true,
+      "cc": 33,
+      "status": "existing"
+    },
+    {
+      "player": "T2",
+      "note_channel": 3,
+      "group": "breath_noise",
+      "surface_label": "tenorsax2 - breath noise",
+      "label_found_in_fst": true,
+      "cc": 34,
+      "status": "existing"
+    },
+    {
+      "player": "B1",
+      "note_channel": 4,
+      "group": "breath_noise",
+      "surface_label": "braisax - breath noise",
+      "label_found_in_fst": true,
+      "cc": 35,
+      "status": "existing"
+    },
+    {
+      "player": "A2",
+      "note_channel": 5,
+      "group": "breath_noise",
+      "surface_label": "altosax2 - breath noise",
+      "label_found_in_fst": true,
+      "cc": 53,
+      "status": "proposed"
+    },
+    {
+      "player": "A3",
+      "note_channel": 6,
+      "group": "breath_noise",
+      "surface_label": "altosax3 - breath noise",
+      "label_found_in_fst": true,
+      "cc": 54,
+      "status": "proposed"
+    },
+    {
+      "player": "S1",
+      "note_channel": 7,
+      "group": "breath_noise",
+      "surface_label": "sopranosax1 - breath noise",
+      "label_found_in_fst": true,
+      "cc": 55,
+      "status": "proposed"
+    },
+    {
+      "player": "A1",
+      "note_channel": 1,
+      "group": "growl",
+      "surface_label": "altosax - growl",
+      "label_found_in_fst": true,
+      "cc": 36,
+      "status": "existing"
+    },
+    {
+      "player": "T1",
+      "note_channel": 2,
+      "group": "growl",
+      "surface_label": "tenorsax1 - growl",
+      "label_found_in_fst": true,
+      "cc": 37,
+      "status": "existing"
+    },
+    {
+      "player": "T2",
+      "note_channel": 3,
+      "group": "growl",
+      "surface_label": "tenorsax2 - growl",
+      "label_found_in_fst": true,
+      "cc": 38,
+      "status": "existing"
+    },
+    {
+      "player": "B1",
+      "note_channel": 4,
+      "group": "growl",
+      "surface_label": "braisax - growl",
+      "label_found_in_fst": true,
+      "cc": 39,
+      "status": "existing"
+    },
+    {
+      "player": "A2",
+      "note_channel": 5,
+      "group": "growl",
+      "surface_label": "altosax2 - growl",
+      "label_found_in_fst": true,
+      "cc": 56,
+      "status": "proposed"
+    },
+    {
+      "player": "A3",
+      "note_channel": 6,
+      "group": "growl",
+      "surface_label": "altosax3 - growl",
+      "label_found_in_fst": true,
+      "cc": 57,
+      "status": "proposed"
+    },
+    {
+      "player": "S1",
+      "note_channel": 7,
+      "group": "growl",
+      "surface_label": "sopranosax1 - growl",
+      "label_found_in_fst": true,
+      "cc": 58,
+      "status": "proposed"
+    },
+    {
+      "player": "A1",
+      "note_channel": 1,
+      "group": "key_noise",
+      "surface_label": "altosax - key noise",
+      "label_found_in_fst": true,
+      "cc": 40,
+      "status": "existing"
+    },
+    {
+      "player": "T1",
+      "note_channel": 2,
+      "group": "key_noise",
+      "surface_label": "tenorsax1 - key noise",
+      "label_found_in_fst": true,
+      "cc": 41,
+      "status": "existing"
+    },
+    {
+      "player": "T2",
+      "note_channel": 3,
+      "group": "key_noise",
+      "surface_label": "tenorsax2 - key noise",
+      "label_found_in_fst": true,
+      "cc": 42,
+      "status": "existing"
+    },
+    {
+      "player": "B1",
+      "note_channel": 4,
+      "group": "key_noise",
+      "surface_label": "braisax - key noise",
+      "label_found_in_fst": true,
+      "cc": 43,
+      "status": "existing"
+    },
+    {
+      "player": "A2",
+      "note_channel": 5,
+      "group": "key_noise",
+      "surface_label": "altosax2 - key noise",
+      "label_found_in_fst": true,
+      "cc": 59,
+      "status": "proposed"
+    },
+    {
+      "player": "A3",
+      "note_channel": 6,
+      "group": "key_noise",
+      "surface_label": "altosax3 - key noise",
+      "label_found_in_fst": true,
+      "cc": 60,
+      "status": "proposed"
+    },
+    {
+      "player": "S1",
+      "note_channel": 7,
+      "group": "key_noise",
+      "surface_label": "sopranosax1 - key noise",
+      "label_found_in_fst": true,
+      "cc": 61,
+      "status": "proposed"
+    }
+  ],
+  "fst_embedded_swam_states": [
+    {
+      "program": "Alto Sax",
+      "embedded_range_metadata": "46,92",
+      "software_version": "3.12.3",
+      "midi_remaps": [
+        {
+          "parameterId": "expression",
+          "msb": "2",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoDepth",
+          "msb": "1",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoRate",
+          "msb": "19",
+          "channel": "17"
+        }
+      ]
+    },
+    {
+      "program": "Tenor Sax",
+      "embedded_range_metadata": "41,90",
+      "software_version": "3.12.3",
+      "midi_remaps": [
+        {
+          "parameterId": "expression",
+          "msb": "11",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoDepth",
+          "msb": "1",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoRate",
+          "msb": "19",
+          "channel": "17"
+        }
+      ]
+    },
+    {
+      "program": "Tenor Sax",
+      "embedded_range_metadata": "41,90",
+      "software_version": "3.12.3",
+      "midi_remaps": [
+        {
+          "parameterId": "expression",
+          "msb": "11",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoDepth",
+          "msb": "1",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoRate",
+          "msb": "19",
+          "channel": "17"
+        }
+      ]
+    },
+    {
+      "program": "Baritone Sax",
+      "embedded_range_metadata": "33,88",
+      "software_version": "3.12.3",
+      "midi_remaps": [
+        {
+          "parameterId": "expression",
+          "msb": "11",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoDepth",
+          "msb": "1",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoRate",
+          "msb": "19",
+          "channel": "17"
+        }
+      ]
+    },
+    {
+      "program": "Alto Sax",
+      "embedded_range_metadata": "46,92",
+      "software_version": "3.12.3",
+      "midi_remaps": [
+        {
+          "parameterId": "expression",
+          "msb": "11",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoDepth",
+          "msb": "1",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoRate",
+          "msb": "19",
+          "channel": "17"
+        }
+      ]
+    },
+    {
+      "program": "Alto Sax",
+      "embedded_range_metadata": "46,92",
+      "software_version": "3.12.3",
+      "midi_remaps": [
+        {
+          "parameterId": "expression",
+          "msb": "11",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoDepth",
+          "msb": "1",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoRate",
+          "msb": "19",
+          "channel": "17"
+        }
+      ]
+    },
+    {
+      "program": "Soprano Sax",
+      "embedded_range_metadata": "53,94",
+      "software_version": "3.12.3",
+      "midi_remaps": [
+        {
+          "parameterId": "expression",
+          "msb": "11",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoDepth",
+          "msb": "1",
+          "channel": "17"
+        },
+        {
+          "parameterId": "vibratoRate",
+          "msb": "19",
+          "channel": "17"
+        }
+      ]
+    }
+  ],
+  "fst_validation": "7 embedded SWAM XML programs and 42 labels found; graph edges, controller mapping, audio outputs, runtime values not verified"
+}

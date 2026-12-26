@@ -1,0 +1,142 @@
+{
+  "sample_rate": 48000,
+  "window_ms": 5,
+  "reference_interval_ms": [
+    120,
+    220
+  ],
+  "transition_interval_ms": [
+    -45,
+    45
+  ],
+  "notes_per_block": 6,
+  "midi_note_durations_ms": [
+    250,
+    450,
+    500,
+    560,
+    450
+  ],
+  "midi_note_spacing_ms": 500,
+  "caveats": [
+    "Expression labels user-reported; offline levels indistinguishable, actual expression not verified.",
+    "Transition minimum RMS is not proof of legato or gliss pitch trajectory.",
+    "Timing relative to original MIDI, host import and latency not independently verified."
+  ],
+  "results": {
+    "reported_expression_050": {
+      "staccato": {
+        "median_reference_rms_dbfs": -26.85953457790438,
+        "median_transition_min_relative_db": -43.781474895041924,
+        "transition_min_relative_db": [
+          -43.91887844743992,
+          -43.781474895041924,
+          -40.634427023186895,
+          -46.825953636941016,
+          -38.893116088779195
+        ]
+      },
+      "tenuto": {
+        "median_reference_rms_dbfs": -26.931050764360126,
+        "median_transition_min_relative_db": -16.502139183182372,
+        "transition_min_relative_db": [
+          -14.398223440161646,
+          -20.062765454065335,
+          -15.928499200995216,
+          -20.2091693419411,
+          -16.502139183182372
+        ]
+      },
+      "touching": {
+        "median_reference_rms_dbfs": -27.376434689304123,
+        "median_transition_min_relative_db": -4.9434454727644,
+        "transition_min_relative_db": [
+          -4.766137376995483,
+          -9.616569244314041,
+          -3.2425246429851313,
+          -12.453482608824737,
+          -4.9434454727644
+        ]
+      },
+      "overlap60ms": {
+        "median_reference_rms_dbfs": -27.264368695652156,
+        "median_transition_min_relative_db": -4.722231730243427,
+        "transition_min_relative_db": [
+          -4.722231730243427,
+          -9.967143546686334,
+          -3.663757909038476,
+          -12.052275484972842,
+          -4.67740478999175
+        ]
+      },
+      "repeated": {
+        "median_reference_rms_dbfs": -27.150598685535876,
+        "median_transition_min_relative_db": -15.438041000114666,
+        "transition_min_relative_db": [
+          -14.776300147134059,
+          -15.438041000114666,
+          -14.826305904194392,
+          -15.97385879948914,
+          -15.66954759252683
+        ]
+      }
+    },
+    "reported_expression_100": {
+      "staccato": {
+        "median_reference_rms_dbfs": -26.86962842317429,
+        "median_transition_min_relative_db": -43.47130092552157,
+        "transition_min_relative_db": [
+          -43.47130092552157,
+          -43.493825338123536,
+          -40.414695349478514,
+          -46.358091377405714,
+          -38.28095119415172
+        ]
+      },
+      "tenuto": {
+        "median_reference_rms_dbfs": -26.95753889094597,
+        "median_transition_min_relative_db": -20.43634871931314,
+        "transition_min_relative_db": [
+          -14.58494179246445,
+          -20.43634871931314,
+          -20.52515512692844,
+          -20.477827878355647,
+          -16.480574709057855
+        ]
+      },
+      "touching": {
+        "median_reference_rms_dbfs": -27.327335904746384,
+        "median_transition_min_relative_db": -4.988015968227412,
+        "transition_min_relative_db": [
+          -4.988015968227412,
+          -9.629228284713689,
+          -3.723615860595095,
+          -12.095816357486445,
+          -3.6944828804583016
+        ]
+      },
+      "overlap60ms": {
+        "median_reference_rms_dbfs": -27.36170182241573,
+        "median_transition_min_relative_db": -4.783469086770499,
+        "transition_min_relative_db": [
+          -4.783469086770499,
+          -9.692253779222868,
+          -2.994587680579816,
+          -12.62553713975353,
+          -4.191461038465869
+        ]
+      },
+      "repeated": {
+        "median_reference_rms_dbfs": -27.161150367202808,
+        "median_transition_min_relative_db": -15.61222867295056,
+        "transition_min_relative_db": [
+          -14.731523049021288,
+          -13.622823299616417,
+          -17.476245042045733,
+          -15.61222867295056,
+          -15.778028949844462
+        ]
+      }
+    }
+  }
+}

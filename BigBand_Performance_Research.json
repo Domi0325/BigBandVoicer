@@ -1,0 +1,2646 @@
+{
+  "source": "Jazzomat article_2016, uploaded CSVs",
+  "method": "Note-weighted quantiles; pitch centered by solo median; periodic candidates duration >=0.5s, frequency 4–8Hz, >=2 reported periods; not validated vibrato. Gap is transcription gap, not timing error. No ensemble inference.",
+  "overall": {
+    "notes": 94240,
+    "solos": 264,
+    "players": 47,
+    "duration_s": {
+      "n": 94240,
+      "p10": 0.07,
+      "median": 0.12,
+      "p90": 0.27
+    },
+    "pitch_centered_cent": {
+      "n": 94240,
+      "p10": -34.1,
+      "median": 0.0,
+      "p90": 34.0
+    },
+    "within_note_intensity_sd_db": {
+      "n": 94240,
+      "p10": 1.55,
+      "median": 3.48,
+      "p90": 7.13
+    },
+    "gap_s": {
+      "n": 93976,
+      "p10": 0.0,
+      "median": 0.02,
+      "p90": 0.24
+    },
+    "periodic_candidates": 934,
+    "candidate_frequency_hz": {
+      "n": 934,
+      "p10": 4.27,
+      "median": 5.25,
+      "p90": 7.23
+    },
+    "candidate_pitch_range_cent": {
+      "n": 934,
+      "p10": 64.0,
+      "median": 104.0,
+      "p90": 172.0
+    }
+  },
+  "instruments": {
+    "as": {
+      "notes": 17738,
+      "solos": 49,
+      "players": 10,
+      "duration_s": {
+        "n": 17738,
+        "p10": 0.07,
+        "median": 0.13,
+        "p90": 0.27
+      },
+      "pitch_centered_cent": {
+        "n": 17738,
+        "p10": -32.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 17738,
+        "p10": 1.62,
+        "median": 3.69,
+        "p90": 7.26
+      },
+      "gap_s": {
+        "n": 17689,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.26
+      },
+      "periodic_candidates": 198,
+      "candidate_frequency_hz": {
+        "n": 198,
+        "p10": 4.24,
+        "median": 5.02,
+        "p90": 7.13
+      },
+      "candidate_pitch_range_cent": {
+        "n": 198,
+        "p10": 68.0,
+        "median": 104.0,
+        "p90": 177.2
+      }
+    },
+    "bs": {
+      "notes": 943,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 943,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.25
+      },
+      "pitch_centered_cent": {
+        "n": 943,
+        "p10": -32.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 943,
+        "p10": 1.39,
+        "median": 2.89,
+        "p90": 5.67
+      },
+      "gap_s": {
+        "n": 940,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.23
+      },
+      "periodic_candidates": 4,
+      "candidate_frequency_hz": {
+        "n": 4,
+        "p10": 4.92,
+        "median": 5.83,
+        "p90": 6.71
+      },
+      "candidate_pitch_range_cent": {
+        "n": 4,
+        "p10": 79.6,
+        "median": 90.0,
+        "p90": 106.0
+      }
+    },
+    "cl": {
+      "notes": 1935,
+      "solos": 9,
+      "players": 2,
+      "duration_s": {
+        "n": 1935,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.23
+      },
+      "pitch_centered_cent": {
+        "n": 1935,
+        "p10": -22.0,
+        "median": 0.0,
+        "p90": 22.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1935,
+        "p10": 1.64,
+        "median": 4.05,
+        "p90": 8.24
+      },
+      "gap_s": {
+        "n": 1926,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.27
+      },
+      "periodic_candidates": 22,
+      "candidate_frequency_hz": {
+        "n": 22,
+        "p10": 4.43,
+        "median": 5.05,
+        "p90": 6.39
+      },
+      "candidate_pitch_range_cent": {
+        "n": 22,
+        "p10": 60.4,
+        "median": 80.0,
+        "p90": 118.8
+      }
+    },
+    "cor": {
+      "notes": 1652,
+      "solos": 10,
+      "players": 3,
+      "duration_s": {
+        "n": 1652,
+        "p10": 0.06,
+        "median": 0.13,
+        "p90": 0.3
+      },
+      "pitch_centered_cent": {
+        "n": 1652,
+        "p10": -26.0,
+        "median": 0.0,
+        "p90": 28.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1652,
+        "p10": 2.06,
+        "median": 4.89,
+        "p90": 8.55
+      },
+      "gap_s": {
+        "n": 1642,
+        "p10": 0.01,
+        "median": 0.04,
+        "p90": 0.3
+      },
+      "periodic_candidates": 23,
+      "candidate_frequency_hz": {
+        "n": 23,
+        "p10": 4.62,
+        "median": 5.33,
+        "p90": 6.66
+      },
+      "candidate_pitch_range_cent": {
+        "n": 23,
+        "p10": 68.8,
+        "median": 124.0,
+        "p90": 181.6
+      }
+    },
+    "ss": {
+      "notes": 5514,
+      "solos": 14,
+      "players": 5,
+      "duration_s": {
+        "n": 5514,
+        "p10": 0.06,
+        "median": 0.12,
+        "p90": 0.35
+      },
+      "pitch_centered_cent": {
+        "n": 5514,
+        "p10": -30.0,
+        "median": 0.0,
+        "p90": 30.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 5514,
+        "p10": 1.13,
+        "median": 2.84,
+        "p90": 7.2
+      },
+      "gap_s": {
+        "n": 5500,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.25
+      },
+      "periodic_candidates": 82,
+      "candidate_frequency_hz": {
+        "n": 82,
+        "p10": 4.35,
+        "median": 5.33,
+        "p90": 7.42
+      },
+      "candidate_pitch_range_cent": {
+        "n": 82,
+        "p10": 52.0,
+        "median": 92.0,
+        "p90": 124.0
+      }
+    },
+    "tb": {
+      "notes": 3422,
+      "solos": 14,
+      "players": 4,
+      "duration_s": {
+        "n": 3422,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.28
+      },
+      "pitch_centered_cent": {
+        "n": 3422,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 34.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 3422,
+        "p10": 2.08,
+        "median": 4.16,
+        "p90": 7.16
+      },
+      "gap_s": {
+        "n": 3408,
+        "p10": 0.01,
+        "median": 0.04,
+        "p90": 0.34
+      },
+      "periodic_candidates": 27,
+      "candidate_frequency_hz": {
+        "n": 27,
+        "p10": 4.09,
+        "median": 5.13,
+        "p90": 7.14
+      },
+      "candidate_pitch_range_cent": {
+        "n": 27,
+        "p10": 70.4,
+        "median": 108.0,
+        "p90": 156.8
+      }
+    },
+    "tp": {
+      "notes": 14924,
+      "solos": 57,
+      "players": 11,
+      "duration_s": {
+        "n": 14924,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.27
+      },
+      "pitch_centered_cent": {
+        "n": 14924,
+        "p10": -30.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 14924,
+        "p10": 2.07,
+        "median": 4.54,
+        "p90": 8.49
+      },
+      "gap_s": {
+        "n": 14867,
+        "p10": 0.0,
+        "median": 0.03,
+        "p90": 0.24
+      },
+      "periodic_candidates": 140,
+      "candidate_frequency_hz": {
+        "n": 140,
+        "p10": 4.29,
+        "median": 5.37,
+        "p90": 7.42
+      },
+      "candidate_pitch_range_cent": {
+        "n": 140,
+        "p10": 56.0,
+        "median": 92.0,
+        "p90": 148.4
+      }
+    },
+    "ts": {
+      "notes": 48112,
+      "solos": 108,
+      "players": 19,
+      "duration_s": {
+        "n": 48112,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.27
+      },
+      "pitch_centered_cent": {
+        "n": 48112,
+        "p10": -38.0,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 48112,
+        "p10": 1.46,
+        "median": 3.12,
+        "p90": 6.33
+      },
+      "gap_s": {
+        "n": 48004,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.22
+      },
+      "periodic_candidates": 438,
+      "candidate_frequency_hz": {
+        "n": 438,
+        "p10": 4.26,
+        "median": 5.33,
+        "p90": 7.18
+      },
+      "candidate_pitch_range_cent": {
+        "n": 438,
+        "p10": 68.0,
+        "median": 112.0,
+        "p90": 172.0
+      }
+    }
+  },
+  "styles": {
+    "BEBOP": {
+      "notes": 9203,
+      "solos": 29,
+      "players": 8,
+      "duration_s": {
+        "n": 9203,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.25
+      },
+      "pitch_centered_cent": {
+        "n": 9203,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 9203,
+        "p10": 1.66,
+        "median": 3.68,
+        "p90": 7.18
+      },
+      "gap_s": {
+        "n": 9174,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.22
+      },
+      "periodic_candidates": 61,
+      "candidate_frequency_hz": {
+        "n": 61,
+        "p10": 4.37,
+        "median": 5.01,
+        "p90": 6.91
+      },
+      "candidate_pitch_range_cent": {
+        "n": 61,
+        "p10": 68.0,
+        "median": 104.0,
+        "p90": 184.0
+      }
+    },
+    "COOL": {
+      "notes": 11730,
+      "solos": 34,
+      "players": 6,
+      "duration_s": {
+        "n": 11730,
+        "p10": 0.07,
+        "median": 0.13,
+        "p90": 0.32
+      },
+      "pitch_centered_cent": {
+        "n": 11730,
+        "p10": -28.0,
+        "median": 0.0,
+        "p90": 28.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 11730,
+        "p10": 1.55,
+        "median": 3.56,
+        "p90": 7.09
+      },
+      "gap_s": {
+        "n": 11696,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.27
+      },
+      "periodic_candidates": 205,
+      "candidate_frequency_hz": {
+        "n": 205,
+        "p10": 4.28,
+        "median": 4.99,
+        "p90": 6.6
+      },
+      "candidate_pitch_range_cent": {
+        "n": 205,
+        "p10": 68.0,
+        "median": 104.0,
+        "p90": 160.0
+      }
+    },
+    "FREE": {
+      "notes": 2442,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 2442,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.25
+      },
+      "pitch_centered_cent": {
+        "n": 2442,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 42.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2442,
+        "p10": 1.58,
+        "median": 3.7,
+        "p90": 7.31
+      },
+      "gap_s": {
+        "n": 2437,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.43
+      },
+      "periodic_candidates": 10,
+      "candidate_frequency_hz": {
+        "n": 10,
+        "p10": 4.63,
+        "median": 5.08,
+        "p90": 7.27
+      },
+      "candidate_pitch_range_cent": {
+        "n": 10,
+        "p10": 76.0,
+        "median": 130.0,
+        "p90": 215.2
+      }
+    },
+    "HARDBOP": {
+      "notes": 17121,
+      "solos": 44,
+      "players": 10,
+      "duration_s": {
+        "n": 17121,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.25
+      },
+      "pitch_centered_cent": {
+        "n": 17121,
+        "p10": -32.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 17121,
+        "p10": 1.66,
+        "median": 3.69,
+        "p90": 7.63
+      },
+      "gap_s": {
+        "n": 17077,
+        "p10": -0.0,
+        "median": 0.02,
+        "p90": 0.23
+      },
+      "periodic_candidates": 127,
+      "candidate_frequency_hz": {
+        "n": 127,
+        "p10": 4.28,
+        "median": 5.19,
+        "p90": 7.29
+      },
+      "candidate_pitch_range_cent": {
+        "n": 127,
+        "p10": 54.4,
+        "median": 92.0,
+        "p90": 140.0
+      }
+    },
+    "POSTBOP": {
+      "notes": 39318,
+      "solos": 87,
+      "players": 17,
+      "duration_s": {
+        "n": 39318,
+        "p10": 0.07,
+        "median": 0.11,
+        "p90": 0.26
+      },
+      "pitch_centered_cent": {
+        "n": 39318,
+        "p10": -38.0,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 39318,
+        "p10": 1.45,
+        "median": 3.24,
+        "p90": 6.73
+      },
+      "gap_s": {
+        "n": 39231,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.22
+      },
+      "periodic_candidates": 369,
+      "candidate_frequency_hz": {
+        "n": 369,
+        "p10": 4.21,
+        "median": 5.35,
+        "p90": 7.5
+      },
+      "candidate_pitch_range_cent": {
+        "n": 369,
+        "p10": 63.2,
+        "median": 100.0,
+        "p90": 160.0
+      }
+    },
+    "SWING": {
+      "notes": 12485,
+      "solos": 49,
+      "players": 10,
+      "duration_s": {
+        "n": 12485,
+        "p10": 0.08,
+        "median": 0.14,
+        "p90": 0.31
+      },
+      "pitch_centered_cent": {
+        "n": 12485,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 12485,
+        "p10": 1.61,
+        "median": 3.5,
+        "p90": 7.17
+      },
+      "gap_s": {
+        "n": 12436,
+        "p10": 0.0,
+        "median": 0.03,
+        "p90": 0.26
+      },
+      "periodic_candidates": 131,
+      "candidate_frequency_hz": {
+        "n": 131,
+        "p10": 4.41,
+        "median": 5.43,
+        "p90": 7.12
+      },
+      "candidate_pitch_range_cent": {
+        "n": 131,
+        "p10": 84.0,
+        "median": 124.0,
+        "p90": 208.0
+      }
+    },
+    "TRADITIONAL": {
+      "notes": 1941,
+      "solos": 16,
+      "players": 4,
+      "duration_s": {
+        "n": 1941,
+        "p10": 0.08,
+        "median": 0.15,
+        "p90": 0.4
+      },
+      "pitch_centered_cent": {
+        "n": 1941,
+        "p10": -24.0,
+        "median": 0.0,
+        "p90": 28.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1941,
+        "p10": 1.98,
+        "median": 5.05,
+        "p90": 8.93
+      },
+      "gap_s": {
+        "n": 1925,
+        "p10": 0.0,
+        "median": 0.04,
+        "p90": 0.36
+      },
+      "periodic_candidates": 31,
+      "candidate_frequency_hz": {
+        "n": 31,
+        "p10": 4.4,
+        "median": 5.76,
+        "p90": 7.42
+      },
+      "candidate_pitch_range_cent": {
+        "n": 31,
+        "p10": 96.0,
+        "median": 124.0,
+        "p90": 192.0
+      }
+    }
+  },
+  "players": {
+    "Art Pepper": {
+      "notes": 3130,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 3130,
+        "p10": 0.07,
+        "median": 0.13,
+        "p90": 0.35
+      },
+      "pitch_centered_cent": {
+        "n": 3130,
+        "p10": -28.0,
+        "median": 0.0,
+        "p90": 24.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 3130,
+        "p10": 1.63,
+        "median": 4.2,
+        "p90": 8.24
+      },
+      "gap_s": {
+        "n": 3124,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.63
+      },
+      "periodic_candidates": 76,
+      "candidate_frequency_hz": {
+        "n": 76,
+        "p10": 4.31,
+        "median": 4.85,
+        "p90": 6.53
+      },
+      "candidate_pitch_range_cent": {
+        "n": 76,
+        "p10": 60.0,
+        "median": 92.0,
+        "p90": 132.0
+      }
+    },
+    "Ben Webster": {
+      "notes": 1570,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 1570,
+        "p10": 0.09,
+        "median": 0.19,
+        "p90": 0.37
+      },
+      "pitch_centered_cent": {
+        "n": 1570,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1570,
+        "p10": 1.8,
+        "median": 3.6,
+        "p90": 6.34
+      },
+      "gap_s": {
+        "n": 1565,
+        "p10": 0.01,
+        "median": 0.04,
+        "p90": 0.57
+      },
+      "periodic_candidates": 19,
+      "candidate_frequency_hz": {
+        "n": 19,
+        "p10": 4.45,
+        "median": 5.51,
+        "p90": 6.13
+      },
+      "candidate_pitch_range_cent": {
+        "n": 19,
+        "p10": 107.2,
+        "median": 124.0,
+        "p90": 176.8
+      }
+    },
+    "Benny Carter": {
+      "notes": 1544,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 1544,
+        "p10": 0.08,
+        "median": 0.14,
+        "p90": 0.25
+      },
+      "pitch_centered_cent": {
+        "n": 1544,
+        "p10": -28.0,
+        "median": 0.0,
+        "p90": 28.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1544,
+        "p10": 1.51,
+        "median": 3.47,
+        "p90": 7.56
+      },
+      "gap_s": {
+        "n": 1539,
+        "p10": -0.0,
+        "median": 0.03,
+        "p90": 0.27
+      },
+      "periodic_candidates": 18,
+      "candidate_frequency_hz": {
+        "n": 18,
+        "p10": 5.5,
+        "median": 6.26,
+        "p90": 7.44
+      },
+      "candidate_pitch_range_cent": {
+        "n": 18,
+        "p10": 74.8,
+        "median": 144.0,
+        "p90": 224.0
+      }
+    },
+    "Benny Goodman": {
+      "notes": 983,
+      "solos": 7,
+      "players": 1,
+      "duration_s": {
+        "n": 983,
+        "p10": 0.07,
+        "median": 0.11,
+        "p90": 0.22
+      },
+      "pitch_centered_cent": {
+        "n": 983,
+        "p10": -22.0,
+        "median": 0.0,
+        "p90": 24.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 983,
+        "p10": 1.44,
+        "median": 3.57,
+        "p90": 7.89
+      },
+      "gap_s": {
+        "n": 976,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.19
+      },
+      "periodic_candidates": 6,
+      "candidate_frequency_hz": {
+        "n": 6,
+        "p10": 4.3,
+        "median": 6.13,
+        "p90": 6.8
+      },
+      "candidate_pitch_range_cent": {
+        "n": 6,
+        "p10": 80.0,
+        "median": 100.0,
+        "p90": 104.0
+      }
+    },
+    "Bix Beiderbecke": {
+      "notes": 462,
+      "solos": 4,
+      "players": 1,
+      "duration_s": {
+        "n": 462,
+        "p10": 0.1,
+        "median": 0.17,
+        "p90": 0.47
+      },
+      "pitch_centered_cent": {
+        "n": 462,
+        "p10": -25.8,
+        "median": 0.0,
+        "p90": 24.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 462,
+        "p10": 2.44,
+        "median": 4.75,
+        "p90": 7.34
+      },
+      "gap_s": {
+        "n": 458,
+        "p10": 0.01,
+        "median": 0.05,
+        "p90": 0.41
+      },
+      "periodic_candidates": 14,
+      "candidate_frequency_hz": {
+        "n": 14,
+        "p10": 4.66,
+        "median": 5.4,
+        "p90": 6.66
+      },
+      "candidate_pitch_range_cent": {
+        "n": 14,
+        "p10": 79.2,
+        "median": 144.0,
+        "p90": 180.4
+      }
+    },
+    "Bob Berg": {
+      "notes": 3594,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 3594,
+        "p10": 0.07,
+        "median": 0.11,
+        "p90": 0.21
+      },
+      "pitch_centered_cent": {
+        "n": 3594,
+        "p10": -46.0,
+        "median": 0.0,
+        "p90": 38.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 3594,
+        "p10": 1.34,
+        "median": 3.01,
+        "p90": 6.22
+      },
+      "gap_s": {
+        "n": 3588,
+        "p10": -0.0,
+        "median": 0.02,
+        "p90": 0.16
+      },
+      "periodic_candidates": 8,
+      "candidate_frequency_hz": {
+        "n": 8,
+        "p10": 4.25,
+        "median": 4.53,
+        "p90": 6.8
+      },
+      "candidate_pitch_range_cent": {
+        "n": 8,
+        "p10": 70.4,
+        "median": 122.0,
+        "p90": 164.8
+      }
+    },
+    "Buck Clayton": {
+      "notes": 503,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 503,
+        "p10": 0.08,
+        "median": 0.14,
+        "p90": 0.29
+      },
+      "pitch_centered_cent": {
+        "n": 503,
+        "p10": -33.8,
+        "median": 0.0,
+        "p90": 24.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 503,
+        "p10": 2.71,
+        "median": 5.72,
+        "p90": 9.24
+      },
+      "gap_s": {
+        "n": 500,
+        "p10": 0.01,
+        "median": 0.04,
+        "p90": 0.29
+      },
+      "periodic_candidates": 1,
+      "candidate_frequency_hz": {
+        "n": 1,
+        "p10": 4.11,
+        "median": 4.11,
+        "p90": 4.11
+      },
+      "candidate_pitch_range_cent": {
+        "n": 1,
+        "p10": 92.0,
+        "median": 92.0,
+        "p90": 92.0
+      }
+    },
+    "Cannonball Adderley": {
+      "notes": 2221,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 2221,
+        "p10": 0.07,
+        "median": 0.13,
+        "p90": 0.3
+      },
+      "pitch_centered_cent": {
+        "n": 2221,
+        "p10": -34.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2221,
+        "p10": 1.63,
+        "median": 3.4,
+        "p90": 6.49
+      },
+      "gap_s": {
+        "n": 2216,
+        "p10": -0.01,
+        "median": 0.02,
+        "p90": 0.24
+      },
+      "periodic_candidates": 10,
+      "candidate_frequency_hz": {
+        "n": 10,
+        "p10": 4.67,
+        "median": 5.41,
+        "p90": 7.61
+      },
+      "candidate_pitch_range_cent": {
+        "n": 10,
+        "p10": 62.4,
+        "median": 104.0,
+        "p90": 134.8
+      }
+    },
+    "Charlie Parker": {
+      "notes": 1438,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 1438,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.21
+      },
+      "pitch_centered_cent": {
+        "n": 1438,
+        "p10": -38.0,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1438,
+        "p10": 1.65,
+        "median": 3.92,
+        "p90": 7.92
+      },
+      "gap_s": {
+        "n": 1432,
+        "p10": -0.0,
+        "median": 0.01,
+        "p90": 0.17
+      },
+      "periodic_candidates": 6,
+      "candidate_frequency_hz": {
+        "n": 6,
+        "p10": 4.25,
+        "median": 5.25,
+        "p90": 6.95
+      },
+      "candidate_pitch_range_cent": {
+        "n": 6,
+        "p10": 80.0,
+        "median": 106.0,
+        "p90": 220.0
+      }
+    },
+    "Chet Baker": {
+      "notes": 967,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 967,
+        "p10": 0.09,
+        "median": 0.15,
+        "p90": 0.39
+      },
+      "pitch_centered_cent": {
+        "n": 967,
+        "p10": -24.0,
+        "median": 0.0,
+        "p90": 20.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 967,
+        "p10": 1.84,
+        "median": 4.08,
+        "p90": 7.54
+      },
+      "gap_s": {
+        "n": 961,
+        "p10": 0.0,
+        "median": 0.03,
+        "p90": 0.28
+      },
+      "periodic_candidates": 11,
+      "candidate_frequency_hz": {
+        "n": 11,
+        "p10": 4.08,
+        "median": 5.1,
+        "p90": 5.96
+      },
+      "candidate_pitch_range_cent": {
+        "n": 11,
+        "p10": 56.0,
+        "median": 80.0,
+        "p90": 124.0
+      }
+    },
+    "Clifford Brown": {
+      "notes": 2594,
+      "solos": 7,
+      "players": 1,
+      "duration_s": {
+        "n": 2594,
+        "p10": 0.06,
+        "median": 0.11,
+        "p90": 0.2
+      },
+      "pitch_centered_cent": {
+        "n": 2594,
+        "p10": -24.0,
+        "median": 0.0,
+        "p90": 28.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2594,
+        "p10": 2.46,
+        "median": 5.19,
+        "p90": 9.14
+      },
+      "gap_s": {
+        "n": 2587,
+        "p10": 0.0,
+        "median": 0.03,
+        "p90": 0.17
+      },
+      "periodic_candidates": 22,
+      "candidate_frequency_hz": {
+        "n": 22,
+        "p10": 4.35,
+        "median": 4.91,
+        "p90": 5.77
+      },
+      "candidate_pitch_range_cent": {
+        "n": 22,
+        "p10": 72.0,
+        "median": 110.0,
+        "p90": 147.2
+      }
+    },
+    "Coleman Hawkins": {
+      "notes": 2216,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 2216,
+        "p10": 0.07,
+        "median": 0.13,
+        "p90": 0.28
+      },
+      "pitch_centered_cent": {
+        "n": 2216,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 38.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2216,
+        "p10": 1.57,
+        "median": 3.36,
+        "p90": 6.34
+      },
+      "gap_s": {
+        "n": 2210,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.24
+      },
+      "periodic_candidates": 15,
+      "candidate_frequency_hz": {
+        "n": 15,
+        "p10": 4.69,
+        "median": 5.55,
+        "p90": 5.94
+      },
+      "candidate_pitch_range_cent": {
+        "n": 15,
+        "p10": 113.6,
+        "median": 156.0,
+        "p90": 203.2
+      }
+    },
+    "David Liebman": {
+      "notes": 2884,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 2884,
+        "p10": 0.06,
+        "median": 0.1,
+        "p90": 0.2
+      },
+      "pitch_centered_cent": {
+        "n": 2884,
+        "p10": -40.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2884,
+        "p10": 1.07,
+        "median": 2.49,
+        "p90": 5.73
+      },
+      "gap_s": {
+        "n": 2879,
+        "p10": 0.01,
+        "median": 0.02,
+        "p90": 0.17
+      },
+      "periodic_candidates": 16,
+      "candidate_frequency_hz": {
+        "n": 16,
+        "p10": 4.37,
+        "median": 5.31,
+        "p90": 6.69
+      },
+      "candidate_pitch_range_cent": {
+        "n": 16,
+        "p10": 78.0,
+        "median": 108.0,
+        "p90": 152.0
+      }
+    },
+    "David Murray": {
+      "notes": 2524,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 2524,
+        "p10": 0.07,
+        "median": 0.14,
+        "p90": 0.26
+      },
+      "pitch_centered_cent": {
+        "n": 2524,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 35.4
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2524,
+        "p10": 1.57,
+        "median": 3.5,
+        "p90": 6.97
+      },
+      "gap_s": {
+        "n": 2518,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.21
+      },
+      "periodic_candidates": 38,
+      "candidate_frequency_hz": {
+        "n": 38,
+        "p10": 4.22,
+        "median": 5.21,
+        "p90": 6.89
+      },
+      "candidate_pitch_range_cent": {
+        "n": 38,
+        "p10": 78.8,
+        "median": 124.0,
+        "p90": 172.0
+      }
+    },
+    "Dexter Gordon": {
+      "notes": 3328,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 3328,
+        "p10": 0.08,
+        "median": 0.13,
+        "p90": 0.28
+      },
+      "pitch_centered_cent": {
+        "n": 3328,
+        "p10": -34.0,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 3328,
+        "p10": 1.35,
+        "median": 3.01,
+        "p90": 6.11
+      },
+      "gap_s": {
+        "n": 3323,
+        "p10": -0.0,
+        "median": 0.03,
+        "p90": 0.26
+      },
+      "periodic_candidates": 26,
+      "candidate_frequency_hz": {
+        "n": 26,
+        "p10": 4.3,
+        "median": 5.33,
+        "p90": 7.47
+      },
+      "candidate_pitch_range_cent": {
+        "n": 26,
+        "p10": 62.0,
+        "median": 102.0,
+        "p90": 192.0
+      }
+    },
+    "Dickie Wells": {
+      "notes": 347,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 347,
+        "p10": 0.09,
+        "median": 0.16,
+        "p90": 0.35
+      },
+      "pitch_centered_cent": {
+        "n": 347,
+        "p10": -40.0,
+        "median": 0.0,
+        "p90": 29.6
+      },
+      "within_note_intensity_sd_db": {
+        "n": 347,
+        "p10": 1.77,
+        "median": 4.41,
+        "p90": 7.55
+      },
+      "gap_s": {
+        "n": 344,
+        "p10": 0.02,
+        "median": 0.05,
+        "p90": 0.21
+      },
+      "periodic_candidates": 4,
+      "candidate_frequency_hz": {
+        "n": 4,
+        "p10": 4.54,
+        "median": 5.89,
+        "p90": 7.38
+      },
+      "candidate_pitch_range_cent": {
+        "n": 4,
+        "p10": 92.0,
+        "median": 110.0,
+        "p90": 144.8
+      }
+    },
+    "Dizzy Gillespie": {
+      "notes": 1242,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 1242,
+        "p10": 0.06,
+        "median": 0.1,
+        "p90": 0.21
+      },
+      "pitch_centered_cent": {
+        "n": 1242,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1242,
+        "p10": 1.97,
+        "median": 3.81,
+        "p90": 6.9
+      },
+      "gap_s": {
+        "n": 1237,
+        "p10": 0.01,
+        "median": 0.02,
+        "p90": 0.17
+      },
+      "periodic_candidates": 3,
+      "candidate_frequency_hz": {
+        "n": 3,
+        "p10": 4.41,
+        "median": 4.52,
+        "p90": 5.46
+      },
+      "candidate_pitch_range_cent": {
+        "n": 3,
+        "p10": 70.4,
+        "median": 80.0,
+        "p90": 201.6
+      }
+    },
+    "Don Byas": {
+      "notes": 1730,
+      "solos": 7,
+      "players": 1,
+      "duration_s": {
+        "n": 1730,
+        "p10": 0.07,
+        "median": 0.14,
+        "p90": 0.31
+      },
+      "pitch_centered_cent": {
+        "n": 1730,
+        "p10": -52.0,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1730,
+        "p10": 1.51,
+        "median": 2.91,
+        "p90": 5.7
+      },
+      "gap_s": {
+        "n": 1723,
+        "p10": 0.01,
+        "median": 0.02,
+        "p90": 0.21
+      },
+      "periodic_candidates": 25,
+      "candidate_frequency_hz": {
+        "n": 25,
+        "p10": 4.36,
+        "median": 5.19,
+        "p90": 6.95
+      },
+      "candidate_pitch_range_cent": {
+        "n": 25,
+        "p10": 93.6,
+        "median": 148.0,
+        "p90": 227.2
+      }
+    },
+    "Eric Dolphy": {
+      "notes": 1348,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 1348,
+        "p10": 0.06,
+        "median": 0.1,
+        "p90": 0.2
+      },
+      "pitch_centered_cent": {
+        "n": 1348,
+        "p10": -42.0,
+        "median": 0.0,
+        "p90": 44.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1348,
+        "p10": 1.46,
+        "median": 3.12,
+        "p90": 6.03
+      },
+      "gap_s": {
+        "n": 1345,
+        "p10": -0.01,
+        "median": 0.02,
+        "p90": 0.18
+      },
+      "periodic_candidates": 8,
+      "candidate_frequency_hz": {
+        "n": 8,
+        "p10": 4.48,
+        "median": 5.51,
+        "p90": 7.96
+      },
+      "candidate_pitch_range_cent": {
+        "n": 8,
+        "p10": 66.0,
+        "median": 104.0,
+        "p90": 140.0
+      }
+    },
+    "Fats Navarro": {
+      "notes": 784,
+      "solos": 4,
+      "players": 1,
+      "duration_s": {
+        "n": 784,
+        "p10": 0.06,
+        "median": 0.13,
+        "p90": 0.2
+      },
+      "pitch_centered_cent": {
+        "n": 784,
+        "p10": -33.4,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 784,
+        "p10": 2.24,
+        "median": 4.81,
+        "p90": 9.12
+      },
+      "gap_s": {
+        "n": 780,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.19
+      },
+      "periodic_candidates": 0,
+      "candidate_frequency_hz": null,
+      "candidate_pitch_range_cent": null
+    },
+    "Freddie Hubbard": {
+      "notes": 1810,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 1810,
+        "p10": 0.07,
+        "median": 0.13,
+        "p90": 0.35
+      },
+      "pitch_centered_cent": {
+        "n": 1810,
+        "p10": -28.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1810,
+        "p10": 1.87,
+        "median": 3.96,
+        "p90": 8.04
+      },
+      "gap_s": {
+        "n": 1804,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.27
+      },
+      "periodic_candidates": 33,
+      "candidate_frequency_hz": {
+        "n": 33,
+        "p10": 4.18,
+        "median": 5.1,
+        "p90": 7.65
+      },
+      "candidate_pitch_range_cent": {
+        "n": 33,
+        "p10": 53.6,
+        "median": 92.0,
+        "p90": 132.0
+      }
+    },
+    "Gerry Mulligan": {
+      "notes": 943,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 943,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.25
+      },
+      "pitch_centered_cent": {
+        "n": 943,
+        "p10": -32.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 943,
+        "p10": 1.39,
+        "median": 2.89,
+        "p90": 5.67
+      },
+      "gap_s": {
+        "n": 940,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.23
+      },
+      "periodic_candidates": 4,
+      "candidate_frequency_hz": {
+        "n": 4,
+        "p10": 4.92,
+        "median": 5.83,
+        "p90": 6.71
+      },
+      "candidate_pitch_range_cent": {
+        "n": 4,
+        "p10": 79.6,
+        "median": 90.0,
+        "p90": 106.0
+      }
+    },
+    "Hank Mobley": {
+      "notes": 1314,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 1314,
+        "p10": 0.09,
+        "median": 0.14,
+        "p90": 0.27
+      },
+      "pitch_centered_cent": {
+        "n": 1314,
+        "p10": -32.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1314,
+        "p10": 1.87,
+        "median": 4.28,
+        "p90": 8.25
+      },
+      "gap_s": {
+        "n": 1311,
+        "p10": -0.01,
+        "median": 0.02,
+        "p90": 0.28
+      },
+      "periodic_candidates": 9,
+      "candidate_frequency_hz": {
+        "n": 9,
+        "p10": 4.22,
+        "median": 5.08,
+        "p90": 6.72
+      },
+      "candidate_pitch_range_cent": {
+        "n": 9,
+        "p10": 72.8,
+        "median": 112.0,
+        "p90": 145.6
+      }
+    },
+    "J.J. Johnson": {
+      "notes": 1989,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 1989,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.28
+      },
+      "pitch_centered_cent": {
+        "n": 1989,
+        "p10": -34.0,
+        "median": 0.0,
+        "p90": 34.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1989,
+        "p10": 2.18,
+        "median": 4.22,
+        "p90": 7.12
+      },
+      "gap_s": {
+        "n": 1984,
+        "p10": 0.01,
+        "median": 0.04,
+        "p90": 0.37
+      },
+      "periodic_candidates": 11,
+      "candidate_frequency_hz": {
+        "n": 11,
+        "p10": 4.19,
+        "median": 6.14,
+        "p90": 7.48
+      },
+      "candidate_pitch_range_cent": {
+        "n": 11,
+        "p10": 68.0,
+        "median": 80.0,
+        "p90": 164.0
+      }
+    },
+    "Joe Henderson": {
+      "notes": 3172,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 3172,
+        "p10": 0.06,
+        "median": 0.1,
+        "p90": 0.2
+      },
+      "pitch_centered_cent": {
+        "n": 3172,
+        "p10": -46.0,
+        "median": 0.0,
+        "p90": 43.8
+      },
+      "within_note_intensity_sd_db": {
+        "n": 3172,
+        "p10": 1.45,
+        "median": 2.87,
+        "p90": 5.83
+      },
+      "gap_s": {
+        "n": 3166,
+        "p10": -0.0,
+        "median": 0.02,
+        "p90": 0.2
+      },
+      "periodic_candidates": 9,
+      "candidate_frequency_hz": {
+        "n": 9,
+        "p10": 5.29,
+        "median": 6.74,
+        "p90": 7.11
+      },
+      "candidate_pitch_range_cent": {
+        "n": 9,
+        "p10": 73.6,
+        "median": 108.0,
+        "p90": 177.6
+      }
+    },
+    "Joe Lovano": {
+      "notes": 3700,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 3700,
+        "p10": 0.07,
+        "median": 0.14,
+        "p90": 0.34
+      },
+      "pitch_centered_cent": {
+        "n": 3700,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 3700,
+        "p10": 1.51,
+        "median": 3.18,
+        "p90": 6.72
+      },
+      "gap_s": {
+        "n": 3694,
+        "p10": -0.0,
+        "median": 0.02,
+        "p90": 0.24
+      },
+      "periodic_candidates": 45,
+      "candidate_frequency_hz": {
+        "n": 45,
+        "p10": 4.21,
+        "median": 5.61,
+        "p90": 7.79
+      },
+      "candidate_pitch_range_cent": {
+        "n": 45,
+        "p10": 64.0,
+        "median": 92.0,
+        "p90": 148.0
+      }
+    },
+    "John Coltrane": {
+      "notes": 7226,
+      "solos": 11,
+      "players": 1,
+      "duration_s": {
+        "n": 7226,
+        "p10": 0.06,
+        "median": 0.1,
+        "p90": 0.2
+      },
+      "pitch_centered_cent": {
+        "n": 7226,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 38.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 7226,
+        "p10": 1.37,
+        "median": 2.78,
+        "p90": 5.72
+      },
+      "gap_s": {
+        "n": 7215,
+        "p10": -0.0,
+        "median": 0.02,
+        "p90": 0.19
+      },
+      "periodic_candidates": 55,
+      "candidate_frequency_hz": {
+        "n": 55,
+        "p10": 4.26,
+        "median": 5.92,
+        "p90": 7.39
+      },
+      "candidate_pitch_range_cent": {
+        "n": 55,
+        "p10": 56.0,
+        "median": 88.0,
+        "p90": 126.4
+      }
+    },
+    "Joshua Redman": {
+      "notes": 2104,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 2104,
+        "p10": 0.08,
+        "median": 0.13,
+        "p90": 0.27
+      },
+      "pitch_centered_cent": {
+        "n": 2104,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 36.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2104,
+        "p10": 1.45,
+        "median": 3.44,
+        "p90": 7.37
+      },
+      "gap_s": {
+        "n": 2099,
+        "p10": 0.0,
+        "median": 0.03,
+        "p90": 0.28
+      },
+      "periodic_candidates": 16,
+      "candidate_frequency_hz": {
+        "n": 16,
+        "p10": 4.14,
+        "median": 5.27,
+        "p90": 6.9
+      },
+      "candidate_pitch_range_cent": {
+        "n": 16,
+        "p10": 58.0,
+        "median": 106.0,
+        "p90": 156.0
+      }
+    },
+    "Kenny Dorham": {
+      "notes": 1722,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 1722,
+        "p10": 0.07,
+        "median": 0.11,
+        "p90": 0.25
+      },
+      "pitch_centered_cent": {
+        "n": 1722,
+        "p10": -30.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1722,
+        "p10": 2.1,
+        "median": 4.34,
+        "p90": 8.37
+      },
+      "gap_s": {
+        "n": 1716,
+        "p10": 0.0,
+        "median": 0.03,
+        "p90": 0.22
+      },
+      "periodic_candidates": 16,
+      "candidate_frequency_hz": {
+        "n": 16,
+        "p10": 4.82,
+        "median": 5.52,
+        "p90": 6.59
+      },
+      "candidate_pitch_range_cent": {
+        "n": 16,
+        "p10": 68.0,
+        "median": 94.0,
+        "p90": 138.0
+      }
+    },
+    "Kid Ory": {
+      "notes": 154,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 154,
+        "p10": 0.1,
+        "median": 0.16,
+        "p90": 0.26
+      },
+      "pitch_centered_cent": {
+        "n": 154,
+        "p10": -32.2,
+        "median": 0.0,
+        "p90": 37.4
+      },
+      "within_note_intensity_sd_db": {
+        "n": 154,
+        "p10": 2.44,
+        "median": 5.11,
+        "p90": 8.38
+      },
+      "gap_s": {
+        "n": 151,
+        "p10": 0.02,
+        "median": 0.11,
+        "p90": 0.43
+      },
+      "periodic_candidates": 1,
+      "candidate_frequency_hz": {
+        "n": 1,
+        "p10": 4.73,
+        "median": 4.73,
+        "p90": 4.73
+      },
+      "candidate_pitch_range_cent": {
+        "n": 1,
+        "p10": 112.0,
+        "median": 112.0,
+        "p90": 112.0
+      }
+    },
+    "Lee Konitz": {
+      "notes": 1978,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 1978,
+        "p10": 0.08,
+        "median": 0.12,
+        "p90": 0.19
+      },
+      "pitch_centered_cent": {
+        "n": 1978,
+        "p10": -28.0,
+        "median": 0.0,
+        "p90": 28.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1978,
+        "p10": 1.69,
+        "median": 3.59,
+        "p90": 7.02
+      },
+      "gap_s": {
+        "n": 1973,
+        "p10": 0.01,
+        "median": 0.02,
+        "p90": 0.17
+      },
+      "periodic_candidates": 2,
+      "candidate_frequency_hz": {
+        "n": 2,
+        "p10": 4.63,
+        "median": 4.83,
+        "p90": 5.03
+      },
+      "candidate_pitch_range_cent": {
+        "n": 2,
+        "p10": 165.6,
+        "median": 172.0,
+        "p90": 178.4
+      }
+    },
+    "Lester Young": {
+      "notes": 1302,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 1302,
+        "p10": 0.08,
+        "median": 0.15,
+        "p90": 0.41
+      },
+      "pitch_centered_cent": {
+        "n": 1302,
+        "p10": -32.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1302,
+        "p10": 1.68,
+        "median": 3.33,
+        "p90": 6.26
+      },
+      "gap_s": {
+        "n": 1296,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.26
+      },
+      "periodic_candidates": 29,
+      "candidate_frequency_hz": {
+        "n": 29,
+        "p10": 4.48,
+        "median": 4.99,
+        "p90": 5.58
+      },
+      "candidate_pitch_range_cent": {
+        "n": 29,
+        "p10": 78.4,
+        "median": 124.0,
+        "p90": 168.8
+      }
+    },
+    "Louis Armstrong": {
+      "notes": 700,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 700,
+        "p10": 0.09,
+        "median": 0.14,
+        "p90": 0.26
+      },
+      "pitch_centered_cent": {
+        "n": 700,
+        "p10": -24.0,
+        "median": 0.0,
+        "p90": 28.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 700,
+        "p10": 2.17,
+        "median": 5.42,
+        "p90": 9.3
+      },
+      "gap_s": {
+        "n": 694,
+        "p10": 0.01,
+        "median": 0.06,
+        "p90": 0.33
+      },
+      "periodic_candidates": 4,
+      "candidate_frequency_hz": {
+        "n": 4,
+        "p10": 6.41,
+        "median": 6.59,
+        "p90": 6.93
+      },
+      "candidate_pitch_range_cent": {
+        "n": 4,
+        "p10": 111.6,
+        "median": 154.0,
+        "p90": 241.2
+      }
+    },
+    "Michael Brecker": {
+      "notes": 3664,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 3664,
+        "p10": 0.07,
+        "median": 0.1,
+        "p90": 0.19
+      },
+      "pitch_centered_cent": {
+        "n": 3664,
+        "p10": -44.0,
+        "median": 0.0,
+        "p90": 44.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 3664,
+        "p10": 1.51,
+        "median": 3.3,
+        "p90": 6.18
+      },
+      "gap_s": {
+        "n": 3658,
+        "p10": 0.0,
+        "median": 0.01,
+        "p90": 0.13
+      },
+      "periodic_candidates": 20,
+      "candidate_frequency_hz": {
+        "n": 20,
+        "p10": 4.43,
+        "median": 5.42,
+        "p90": 7.81
+      },
+      "candidate_pitch_range_cent": {
+        "n": 20,
+        "p10": 72.0,
+        "median": 100.0,
+        "p90": 161.2
+      }
+    },
+    "Miles Davis": {
+      "notes": 2133,
+      "solos": 8,
+      "players": 1,
+      "duration_s": {
+        "n": 2133,
+        "p10": 0.08,
+        "median": 0.13,
+        "p90": 0.33
+      },
+      "pitch_centered_cent": {
+        "n": 2133,
+        "p10": -28.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2133,
+        "p10": 2.29,
+        "median": 5.31,
+        "p90": 8.84
+      },
+      "gap_s": {
+        "n": 2125,
+        "p10": -0.0,
+        "median": 0.02,
+        "p90": 0.41
+      },
+      "periodic_candidates": 28,
+      "candidate_frequency_hz": {
+        "n": 28,
+        "p10": 4.24,
+        "median": 5.18,
+        "p90": 7.49
+      },
+      "candidate_pitch_range_cent": {
+        "n": 28,
+        "p10": 54.8,
+        "median": 76.0,
+        "p90": 115.6
+      }
+    },
+    "Ornette Coleman": {
+      "notes": 2442,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 2442,
+        "p10": 0.07,
+        "median": 0.12,
+        "p90": 0.25
+      },
+      "pitch_centered_cent": {
+        "n": 2442,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 42.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2442,
+        "p10": 1.58,
+        "median": 3.7,
+        "p90": 7.31
+      },
+      "gap_s": {
+        "n": 2437,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.43
+      },
+      "periodic_candidates": 10,
+      "candidate_frequency_hz": {
+        "n": 10,
+        "p10": 4.63,
+        "median": 5.08,
+        "p90": 7.27
+      },
+      "candidate_pitch_range_cent": {
+        "n": 10,
+        "p10": 76.0,
+        "median": 130.0,
+        "p90": 215.2
+      }
+    },
+    "Paul Desmond": {
+      "notes": 1901,
+      "solos": 8,
+      "players": 1,
+      "duration_s": {
+        "n": 1901,
+        "p10": 0.09,
+        "median": 0.16,
+        "p90": 0.41
+      },
+      "pitch_centered_cent": {
+        "n": 1901,
+        "p10": -24.0,
+        "median": 0.0,
+        "p90": 20.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1901,
+        "p10": 1.88,
+        "median": 3.95,
+        "p90": 6.98
+      },
+      "gap_s": {
+        "n": 1893,
+        "p10": 0.01,
+        "median": 0.04,
+        "p90": 0.33
+      },
+      "periodic_candidates": 52,
+      "candidate_frequency_hz": {
+        "n": 52,
+        "p10": 4.13,
+        "median": 4.92,
+        "p90": 6.03
+      },
+      "candidate_pitch_range_cent": {
+        "n": 52,
+        "p10": 88.4,
+        "median": 120.0,
+        "p90": 175.6
+      }
+    },
+    "Roy Eldridge": {
+      "notes": 1474,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 1474,
+        "p10": 0.07,
+        "median": 0.11,
+        "p90": 0.22
+      },
+      "pitch_centered_cent": {
+        "n": 1474,
+        "p10": -40.0,
+        "median": 0.0,
+        "p90": 34.7
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1474,
+        "p10": 1.8,
+        "median": 4.33,
+        "p90": 8.92
+      },
+      "gap_s": {
+        "n": 1468,
+        "p10": 0.0,
+        "median": 0.03,
+        "p90": 0.19
+      },
+      "periodic_candidates": 7,
+      "candidate_frequency_hz": {
+        "n": 7,
+        "p10": 5.67,
+        "median": 6.91,
+        "p90": 7.29
+      },
+      "candidate_pitch_range_cent": {
+        "n": 7,
+        "p10": 95.2,
+        "median": 104.0,
+        "p90": 119.2
+      }
+    },
+    "Sidney Bechet": {
+      "notes": 625,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 625,
+        "p10": 0.07,
+        "median": 0.13,
+        "p90": 0.65
+      },
+      "pitch_centered_cent": {
+        "n": 625,
+        "p10": -24.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 625,
+        "p10": 1.72,
+        "median": 4.8,
+        "p90": 9.53
+      },
+      "gap_s": {
+        "n": 622,
+        "p10": -0.0,
+        "median": 0.02,
+        "p90": 0.34
+      },
+      "periodic_candidates": 12,
+      "candidate_frequency_hz": {
+        "n": 12,
+        "p10": 4.37,
+        "median": 5.62,
+        "p90": 7.71
+      },
+      "candidate_pitch_range_cent": {
+        "n": 12,
+        "p10": 96.0,
+        "median": 110.0,
+        "p90": 190.0
+      }
+    },
+    "Sonny Rollins": {
+      "notes": 4309,
+      "solos": 12,
+      "players": 1,
+      "duration_s": {
+        "n": 4309,
+        "p10": 0.08,
+        "median": 0.13,
+        "p90": 0.23
+      },
+      "pitch_centered_cent": {
+        "n": 4309,
+        "p10": -32.0,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 4309,
+        "p10": 1.54,
+        "median": 3.26,
+        "p90": 6.32
+      },
+      "gap_s": {
+        "n": 4297,
+        "p10": 0.0,
+        "median": 0.03,
+        "p90": 0.24
+      },
+      "periodic_candidates": 24,
+      "candidate_frequency_hz": {
+        "n": 24,
+        "p10": 4.51,
+        "median": 5.37,
+        "p90": 7.06
+      },
+      "candidate_pitch_range_cent": {
+        "n": 24,
+        "p10": 77.2,
+        "median": 126.0,
+        "p90": 170.8
+      }
+    },
+    "Sonny Stitt": {
+      "notes": 1109,
+      "solos": 4,
+      "players": 1,
+      "duration_s": {
+        "n": 1109,
+        "p10": 0.07,
+        "median": 0.13,
+        "p90": 0.27
+      },
+      "pitch_centered_cent": {
+        "n": 1109,
+        "p10": -30.4,
+        "median": 0.0,
+        "p90": 32.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1109,
+        "p10": 1.4,
+        "median": 3.18,
+        "p90": 6.92
+      },
+      "gap_s": {
+        "n": 1105,
+        "p10": 0.01,
+        "median": 0.02,
+        "p90": 0.19
+      },
+      "periodic_candidates": 22,
+      "candidate_frequency_hz": {
+        "n": 22,
+        "p10": 4.41,
+        "median": 4.84,
+        "p90": 5.33
+      },
+      "candidate_pitch_range_cent": {
+        "n": 22,
+        "p10": 80.8,
+        "median": 114.0,
+        "p90": 140.0
+      }
+    },
+    "Stan Getz": {
+      "notes": 2811,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 2811,
+        "p10": 0.07,
+        "median": 0.11,
+        "p90": 0.31
+      },
+      "pitch_centered_cent": {
+        "n": 2811,
+        "p10": -36.0,
+        "median": 0.0,
+        "p90": 38.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2811,
+        "p10": 1.3,
+        "median": 2.84,
+        "p90": 5.85
+      },
+      "gap_s": {
+        "n": 2805,
+        "p10": 0.01,
+        "median": 0.02,
+        "p90": 0.21
+      },
+      "periodic_candidates": 60,
+      "candidate_frequency_hz": {
+        "n": 60,
+        "p10": 4.37,
+        "median": 5.23,
+        "p90": 6.6
+      },
+      "candidate_pitch_range_cent": {
+        "n": 60,
+        "p10": 87.6,
+        "median": 120.0,
+        "p90": 160.4
+      }
+    },
+    "Steve Coleman": {
+      "notes": 2493,
+      "solos": 7,
+      "players": 1,
+      "duration_s": {
+        "n": 2493,
+        "p10": 0.08,
+        "median": 0.13,
+        "p90": 0.24
+      },
+      "pitch_centered_cent": {
+        "n": 2493,
+        "p10": -34.0,
+        "median": 0.0,
+        "p90": 28.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2493,
+        "p10": 1.83,
+        "median": 3.96,
+        "p90": 7.18
+      },
+      "gap_s": {
+        "n": 2486,
+        "p10": -0.01,
+        "median": 0.02,
+        "p90": 0.21
+      },
+      "periodic_candidates": 21,
+      "candidate_frequency_hz": {
+        "n": 21,
+        "p10": 4.4,
+        "median": 5.04,
+        "p90": 7.12
+      },
+      "candidate_pitch_range_cent": {
+        "n": 21,
+        "p10": 60.0,
+        "median": 92.0,
+        "p90": 112.0
+      }
+    },
+    "Steve Lacy": {
+      "notes": 1489,
+      "solos": 5,
+      "players": 1,
+      "duration_s": {
+        "n": 1489,
+        "p10": 0.09,
+        "median": 0.17,
+        "p90": 0.45
+      },
+      "pitch_centered_cent": {
+        "n": 1489,
+        "p10": -20.0,
+        "median": 0.0,
+        "p90": 20.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 1489,
+        "p10": 1.42,
+        "median": 3.69,
+        "p90": 8.16
+      },
+      "gap_s": {
+        "n": 1484,
+        "p10": 0.01,
+        "median": 0.04,
+        "p90": 0.38
+      },
+      "periodic_candidates": 38,
+      "candidate_frequency_hz": {
+        "n": 38,
+        "p10": 4.38,
+        "median": 5.31,
+        "p90": 7.06
+      },
+      "candidate_pitch_range_cent": {
+        "n": 38,
+        "p10": 52.0,
+        "median": 86.0,
+        "p90": 116.0
+      }
+    },
+    "Steve Turre": {
+      "notes": 932,
+      "solos": 3,
+      "players": 1,
+      "duration_s": {
+        "n": 932,
+        "p10": 0.07,
+        "median": 0.11,
+        "p90": 0.22
+      },
+      "pitch_centered_cent": {
+        "n": 932,
+        "p10": -42.0,
+        "median": 0.0,
+        "p90": 34.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 932,
+        "p10": 1.93,
+        "median": 3.84,
+        "p90": 6.9
+      },
+      "gap_s": {
+        "n": 929,
+        "p10": 0.01,
+        "median": 0.04,
+        "p90": 0.3
+      },
+      "periodic_candidates": 11,
+      "candidate_frequency_hz": {
+        "n": 11,
+        "p10": 4.02,
+        "median": 4.89,
+        "p90": 5.97
+      },
+      "candidate_pitch_range_cent": {
+        "n": 11,
+        "p10": 84.0,
+        "median": 116.0,
+        "p90": 148.0
+      }
+    },
+    "Wayne Shorter": {
+      "notes": 3150,
+      "solos": 10,
+      "players": 1,
+      "duration_s": {
+        "n": 3150,
+        "p10": 0.07,
+        "median": 0.11,
+        "p90": 0.32
+      },
+      "pitch_centered_cent": {
+        "n": 3150,
+        "p10": -37.0,
+        "median": 0.0,
+        "p90": 40.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 3150,
+        "p10": 1.32,
+        "median": 2.81,
+        "p90": 6.22
+      },
+      "gap_s": {
+        "n": 3140,
+        "p10": 0.0,
+        "median": 0.02,
+        "p90": 0.36
+      },
+      "periodic_candidates": 45,
+      "candidate_frequency_hz": {
+        "n": 45,
+        "p10": 4.11,
+        "median": 5.39,
+        "p90": 7.54
+      },
+      "candidate_pitch_range_cent": {
+        "n": 45,
+        "p10": 64.0,
+        "median": 96.0,
+        "p90": 144.0
+      }
+    },
+    "Woody Shaw": {
+      "notes": 2185,
+      "solos": 6,
+      "players": 1,
+      "duration_s": {
+        "n": 2185,
+        "p10": 0.06,
+        "median": 0.11,
+        "p90": 0.3
+      },
+      "pitch_centered_cent": {
+        "n": 2185,
+        "p10": -26.0,
+        "median": 0.0,
+        "p90": 30.0
+      },
+      "within_note_intensity_sd_db": {
+        "n": 2185,
+        "p10": 1.95,
+        "median": 4.3,
+        "p90": 7.67
+      },
+      "gap_s": {
+        "n": 2179,
+        "p10": 0.01,
+        "median": 0.03,
+        "p90": 0.26
+      },
+      "periodic_candidates": 24,
+      "candidate_frequency_hz": {
+        "n": 24,
+        "p10": 4.69,
+        "median": 5.95,
+        "p90": 7.59
+      },
+      "candidate_pitch_range_cent": {
+        "n": 24,
+        "p10": 58.4,
+        "median": 86.0,
+        "p90": 155.2
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "instrument": "SWAM Alto Sax",
+  "preset": "0 Flat (user test configuration)",
+  "depth": 0.5,
+  "sample_rate": 48000,
+  "method": "40 ms normalized autocorrelation at 12 kHz, 5 ms hop, sinusoid plus linear trend fitted to 0.6\u20133.65 s of each sustained note. Estimated amplitude may be attenuated by analysis window.",
+  "measurements": [
+    {
+      "rate_setting_hz": 3,
+      "file": "Alto_Vibrato_Rate3_DRY(1).wav",
+      "mean_rate_hz": 2.9894999999999996,
+      "mean_amplitude_cent": 13.298333333333334,
+      "notes": [
+        {
+          "midi_note": 67,
+          "rate_hz": 2.929,
+          "amplitude_cent": 12.24,
+          "offset_cent": -5.72,
+          "fit_residual_rms_cent": 2.62
+        },
+        {
+          "midi_note": 67,
+          "rate_hz": 3.024,
+          "amplitude_cent": 12.61,
+          "offset_cent": -8.04,
+          "fit_residual_rms_cent": 2.2
+        },
+        {
+          "midi_note": 60,
+          "rate_hz": 2.973,
+          "amplitude_cent": 13.49,
+          "offset_cent": -9.34,
+          "fit_residual_rms_cent": 1.93
+        },
+        {
+          "midi_note": 60,
+          "rate_hz": 3.009,
+          "amplitude_cent": 14.17,
+          "offset_cent": -9.32,
+          "fit_residual_rms_cent": 2.15
+        },
+        {
+          "midi_note": 74,
+          "rate_hz": 3.003,
+          "amplitude_cent": 13.55,
+          "offset_cent": -10.04,
+          "fit_residual_rms_cent": 2.08
+        },
+        {
+          "midi_note": 74,
+          "rate_hz": 2.999,
+          "amplitude_cent": 13.73,
+          "offset_cent": -5.63,
+          "fit_residual_rms_cent": 2.16
+        }
+      ]
+    },
+    {
+      "rate_setting_hz": 7,
+      "file": "Alto_Vibrato_Rate7_DRY(1).wav",
+      "mean_rate_hz": 7.017833333333333,
+      "mean_amplitude_cent": 13.608333333333334,
+      "notes": [
+        {
+          "midi_note": 67,
+          "rate_hz": 6.968,
+          "amplitude_cent": 13.18,
+          "offset_cent": -6.59,
+          "fit_residual_rms_cent": 2.5
+        },
+        {
+          "midi_note": 67,
+          "rate_hz": 7.044,
+          "amplitude_cent": 13.14,
+          "offset_cent": -7.98,
+          "fit_residual_rms_cent": 2.72
+        },
+        {
+          "midi_note": 60,
+          "rate_hz": 7.012,
+          "amplitude_cent": 14.33,
+          "offset_cent": -11.08,
+          "fit_residual_rms_cent": 3.83
+        },
+        {
+          "midi_note": 60,
+          "rate_hz": 7.117,
+          "amplitude_cent": 13.77,
+          "offset_cent": -9.34,
+          "fit_residual_rms_cent": 3.15
+        },
+        {
+          "midi_note": 74,
+          "rate_hz": 7.042,
+          "amplitude_cent": 13.98,
+          "offset_cent": -8.82,
+          "fit_residual_rms_cent": 3.17
+        },
+        {
+          "midi_note": 74,
+          "rate_hz": 6.924,
+          "amplitude_cent": 13.25,
+          "offset_cent": -6.01,
+          "fit_residual_rms_cent": 3.18
+        }
+      ]
+    }
+  ]
+}

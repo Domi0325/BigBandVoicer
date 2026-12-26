@@ -1,0 +1,424 @@
+{
+  "version": "0.2-midi-preliminary",
+  "method": "PrettyMIDI note events entirely within instrument-specific annotated solo intervals; no audio validation or tempo-normalization; pooled per style and instrument. Gaps calculated from next note onset minus current note end, for IOI >=30ms. Style groups editorial, not ground truth.",
+  "coverage": {
+    "songs": 11,
+    "solo_tracks": 41,
+    "raw_notes": 7040,
+    "retained_notes": 5672,
+    "excluded": "68 alternate trumpet: 1368 events, 43% shorter than 30ms; probable severe transcription artifacts",
+    "60_derived": "CRC-verified alternate alto MIDI recovered; preferred alto not recovered",
+    "limitations": "Automatic MIDI may quantize or fill gaps, include false notes, miss articulation. Median gaps of zero in all groups are not evidence of true legato. No calibrated SWAM values or ensemble timing measured."
+  },
+  "groups": {
+    "Ballad": {
+      "saxophone_alto": {
+        "n": 609,
+        "duration_ms_p10_p50_p90": [
+          240.0,
+          310.0,
+          1068.0
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.958,
+        "gap_over200_fraction": 0.032
+      },
+      "trumpet": {
+        "n": 353,
+        "duration_ms_p10_p50_p90": [
+          160.0,
+          250.0,
+          1465.3
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.903,
+        "gap_over200_fraction": 0.026
+      }
+    },
+    "Classic Swing": {
+      "saxophone_alto": {
+        "n": 777,
+        "duration_ms_p10_p50_p90": [
+          159.7,
+          270.2,
+          583.6
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.887,
+        "gap_over200_fraction": 0.055
+      },
+      "trumpet": {
+        "n": 667,
+        "duration_ms_p10_p50_p90": [
+          140.3,
+          279.8,
+          500.0
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.939,
+        "gap_over200_fraction": 0.047
+      }
+    },
+    "Cool Jazz / Bebop": {
+      "saxophone_alto": {
+        "n": 734,
+        "duration_ms_p10_p50_p90": [
+          77.7,
+          220.4,
+          430.3
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.792,
+        "gap_over200_fraction": 0.095
+      },
+      "trumpet": {
+        "n": 311,
+        "duration_ms_p10_p50_p90": [
+          161.1,
+          270.4,
+          450.0
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.932,
+        "gap_over200_fraction": 0.042
+      }
+    },
+    "Fast Swing": {
+      "saxophone_alto": {
+        "n": 442,
+        "duration_ms_p10_p50_p90": [
+          140.0,
+          223.1,
+          439.3
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.828,
+        "gap_over200_fraction": 0.06
+      },
+      "trumpet": {
+        "n": 581,
+        "duration_ms_p10_p50_p90": [
+          130.5,
+          210.5,
+          389.5
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.933,
+        "gap_over200_fraction": 0.043
+      }
+    },
+    "Latin Jazz / Bossa": {
+      "saxophone_alto": {
+        "n": 578,
+        "duration_ms_p10_p50_p90": [
+          159.1,
+          229.8,
+          559.5
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.927,
+        "gap_over200_fraction": 0.047
+      },
+      "trumpet": {
+        "n": 620,
+        "duration_ms_p10_p50_p90": [
+          129.7,
+          239.4,
+          440.4
+        ],
+        "gap_median_ms": 0.0,
+        "gap_le25_fraction": 0.928,
+        "gap_over200_fraction": 0.036
+      }
+    }
+  },
+  "tracks": [
+    {
+      "song": "54",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 135.1351351351354,
+      "n": 151
+    },
+    {
+      "song": "54",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 135.1351351351354,
+      "n": 160
+    },
+    {
+      "song": "54",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 134.37849944008948,
+      "n": 160
+    },
+    {
+      "song": "54",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 134.37849944008948,
+      "n": 146
+    },
+    {
+      "song": "56",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 135.51665725578655,
+      "n": 156
+    },
+    {
+      "song": "56",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 135.51665725578655,
+      "n": 169
+    },
+    {
+      "song": "56",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 136.55761024182075,
+      "n": 143
+    },
+    {
+      "song": "56",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 136.55761024182075,
+      "n": 146
+    },
+    {
+      "song": "58",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 148.7910725356479,
+      "n": 120
+    },
+    {
+      "song": "58",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 148.7910725356479,
+      "n": 146
+    },
+    {
+      "song": "58",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 177.90956263899324,
+      "n": 123
+    },
+    {
+      "song": "58",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 177.90956263899324,
+      "n": 126
+    },
+    {
+      "song": "59",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 206.79262060533577,
+      "n": 88
+    },
+    {
+      "song": "59",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 206.79262060533577,
+      "n": 216
+    },
+    {
+      "song": "59",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 209.1218060456249,
+      "n": 119
+    },
+    {
+      "song": "59",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 209.1218060456249,
+      "n": 5
+    },
+    {
+      "song": "60",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 68.64988558352398,
+      "n": 187
+    },
+    {
+      "song": "61",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 293.0402930402972,
+      "n": 114
+    },
+    {
+      "song": "61",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 293.0402930402972,
+      "n": 196
+    },
+    {
+      "song": "61",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 292.3264311814867,
+      "n": 124
+    },
+    {
+      "song": "61",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 292.3264311814867,
+      "n": 153
+    },
+    {
+      "song": "62",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 211.82700794351362,
+      "n": 90
+    },
+    {
+      "song": "62",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 211.82700794351362,
+      "n": 109
+    },
+    {
+      "song": "62",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 214.66905187835516,
+      "n": 114
+    },
+    {
+      "song": "62",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 214.66905187835516,
+      "n": 123
+    },
+    {
+      "song": "64",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 164.60905349794257,
+      "n": 122
+    },
+    {
+      "song": "64",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 164.60905349794257,
+      "n": 127
+    },
+    {
+      "song": "64",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 168.06722689075622,
+      "n": 123
+    },
+    {
+      "song": "64",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 168.06722689075622,
+      "n": 119
+    },
+    {
+      "song": "65",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 67.75832862789382,
+      "n": 199
+    },
+    {
+      "song": "65",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 67.75832862789382,
+      "n": 163
+    },
+    {
+      "song": "65",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 67.56756756756758,
+      "n": 223
+    },
+    {
+      "song": "65",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 67.56756756756758,
+      "n": 190
+    },
+    {
+      "song": "68",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 128.37657127574118,
+      "n": 132
+    },
+    {
+      "song": "68",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 128.37657127574118,
+      "n": 1368
+    },
+    {
+      "song": "68",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 125.52301255230086,
+      "n": 157
+    },
+    {
+      "song": "68",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 125.52301255230086,
+      "n": 149
+    },
+    {
+      "song": "69",
+      "take": "alternate",
+      "instrument": "saxophone_alto",
+      "bpm": 248.70466321243435,
+      "n": 169
+    },
+    {
+      "song": "69",
+      "take": "alternate",
+      "instrument": "trumpet",
+      "bpm": 248.70466321243435,
+      "n": 154
+    },
+    {
+      "song": "69",
+      "take": "preferred",
+      "instrument": "saxophone_alto",
+      "bpm": 219.37842778793538,
+      "n": 110
+    },
+    {
+      "song": "69",
+      "take": "preferred",
+      "instrument": "trumpet",
+      "bpm": 219.37842778793538,
+      "n": 151
+    }
+  ]
+}

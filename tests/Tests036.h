@@ -1,0 +1,21 @@
+#pragma once
+// v0.3.6: lead / ensemble dynamics.
+namespace t036 {
+static std::map<int,int> velocities(Host& h,int v,std::vector<int> keys={72,67,64,60}){ const size_t m=h.log.size(); std::vector<Ev> x; for(int k:keys) x.push_back({0,on(k,v)}); h.run(64,x); std::map<int,int> r; for(size_t i=m;i<h.log.size();++i) if(h.log[i].m.isNoteOn()) r[h.log[i].m.getChannel()]=h.log[i].m.getVelocity(); x.clear(); for(int k:keys) x.push_back({0,off(k)}); h.run(64,x); CHECK(h.sounding()==0); return r; }
+static void curve(){ where="dynamics curve"; const auto& a=bbv::playerProfiles[0];
+    for(float v=20;v<=127;v+=.25f) CHECK(std::abs(bbv::velocityForRise(bbv::riseForVelocity(v,a),a)-v)<.02f);
+    for(int v=1;v<=127;++v){ CHECK(bbv::roleVelocity(v,{},a,1.f)==v); CHECK(bbv::roleVelocity(v,{0,.1f,1,5,4},a,1.f)==v); }
+    std::mt19937 q(1); for(int i=0;i<20000;++i){ auto f=[&]{return float(q()%1001)/1000.f;}; bbv::RoleDynamics d{1.f,2*f(),1+int(q()%127),1+int(q()%127),.25f+3.75f*f()}; const float trim=.5f+f(); const int lo=std::min(d.min,d.max),hi=std::max(d.min,d.max); int prev=0;
+        for(int v=1;v<=127;++v){ const int w=bbv::roleVelocity(v,d,a,trim); CHECK(w>=lo&&w<=hi); CHECK(w>=prev); prev=w; } // hard limits, and playing harder is never softer
+        d.intensity=f(); prev=0; for(int v=1;v<=127;++v){ const int w=bbv::roleVelocity(v,d,a,trim); CHECK(w>=1&&w<=127); CHECK(w>=prev); prev=w; } }
+    for(int v=1;v<=127;++v){ CHECK(bbv::roleVelocity(v,{1,1,1,127,2},a,1)<=v); CHECK(bbv::roleVelocity(v,{1,1,1,127,.5f},a,1)>=v); if(v>20) CHECK(bbv::roleVelocity(v,{1,1,1,127,4},a,1)>=20); } }
+static void separation(){ for(int sec=0;sec<8;++sec) for(int il=0;il<2;++il) for(int role=1;role<=bbv::sections[size_t(sec)].count;++role){ where="role separation sec "+std::to_string(sec)+" lead role "+std::to_string(role); const int leadCh=bbv::sections[size_t(sec)].players[size_t(role-1)]+1;
+        Host h; h.set("section",float(sec)); h.set("indeplead",float(il)); h.set("leader",float(role)); h.v.loadDynamicsProfile(4); CHECK(getParam(h.v,"dynon")==1&&getParam(h.v,"ensvmax")==52);
+        for(int v:{1,30,64,90,127}){ auto r=velocities(h,v); CHECK(int(r.size())==bbv::sections[size_t(sec)].count); for(auto& x:r){ if(x.first==leadCh) CHECK(x.second==v); else CHECK(x.second>=20&&x.second<=52); } } // the lead is not touched
+        h.set("leadvmax",60); h.set("ensint",0); auto r=velocities(h,127); for(auto& x:r) CHECK(x.second==(x.first==leadCh?60:127));
+        h.set("bypdyn",1); for(auto& x:velocities(h,127)) CHECK(x.second==127); h.set("bypdyn",0); h.set("bypassperf",1); for(auto& x:velocities(h,127)) CHECK(x.second==127); } }
+static void notesUnchanged(){ where="dynamics change velocity only"; for(uint32_t seed=1;seed<=60;++seed){ std::set<int> held; const auto in=t035b::clean(seed,60000,held); auto play=[&](bool dynOn){ Voicer v; std::mt19937 q(seed); t035b::randomParams(v,q); setParam(v,"organic",0); setParam(v,"dynon",dynOn); setParam(v,"ensscale",.5f); setParam(v,"leadattack",2); setParam(v,"ensvmax",40); v.prepareToPlay(48000,512); std::string s; for(int64_t t=0;t<60000;t+=300) for(auto& e:runBlock(v,t,300,in)){ s+=std::to_string(e.t)+","+std::to_string(e.m.getRawData()[0])+","+std::to_string(e.m.getRawData()[1])+(e.m.isNoteOn()?"":","+std::to_string(e.m.getRawDataSize()>2?e.m.getRawData()[2]:0))+"\n"; } return s; }; CHECK(play(false)==play(true)); } }
+static void attackTogether(){ where="with adaptive attack"; Host h; h.set("jazzattack",1); h.set("preset",3); h.set("amount",0); h.set("attackmix",1); h.v.loadDynamicsProfile(4); auto r=velocities(h,100); for(auto& x:r) CHECK(x.second>=20); h.set("jazzattack",0); h.set("attacktrim1",1.5f); r=velocities(h,100); CHECK(r[2]<r[3]); h.set("attackon1",0); r=velocities(h,100); CHECK(r[2]==r[3]);
+    std::cout<<"Ensemble Jazz Ballad (provisional): "; for(int v:{20,40,60,80,100,127}){ const int w=bbv::roleVelocity(v,bbv::dynamicsProfiles[4].d,bbv::playerProfiles[0],1); std::cout<<v<<"->"<<w<<" ("<<std::lround(bbv::riseForVelocity(float(v),bbv::playerProfiles[0]))<<"->"<<std::lround(bbv::riseForVelocity(float(w),bbv::playerProfiles[0]))<<" ms)  "; } std::cout<<"\n"; }
+static void all(){ curve(); separation(); notesUnchanged(); attackTogether(); }
+}
