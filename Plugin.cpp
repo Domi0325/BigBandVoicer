@@ -8,6 +8,8 @@
 #include "Performance.h"
 #include "Organic.h"
 #include "JazzAttack.h"
+#include "SectionRouting.h"
+#include "VoiceEngine.h"
 #include <atomic>
 class Voicer final : public juce::AudioProcessor, private juce::Timer {
 public:
@@ -50,21 +52,79 @@ public:
    p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"attackon"+id,1},name+" adaptive attack",true));
    p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"attacktrim"+id,1},name+" attack time multiplier",.5f,1.5f,1.f));
   }
+  // v0.3.5a. Appended only; every default reproduces v0.3.4.
+  juce::StringArray sectionNames; for(auto& s:bbv::sections)sectionNames.add(s.name);
+  p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"section",1},"Sax section",sectionNames,0));
+  p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"indepsustain",1},"Independent voice sustain",false));
+  p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"indeplead",1},"Independent lead (highest held note)",false));
+  p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"leadoverlap",1},"Independent lead overlap tolerance ms",0.f,500.f,60.f));
+  p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"settlems",1},"Chord settle ms (adds latency to chords)",0.f,30.f,0.f));
+  p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"retrigger",1},"Repeated note re-attacks",true));
+  p.add(std::make_unique<juce::AudioParameterInt>(juce::ParameterID{"sopranolow",1},"Soprano range low (ESTIMATE)",36,84,bbv::sopranoEstimate.lo));
+  p.add(std::make_unique<juce::AudioParameterInt>(juce::ParameterID{"sopranohigh",1},"Soprano range high (ESTIMATE)",60,100,bbv::sopranoEstimate.hi));
+  for(int i=4;i<bbv::kPlayers;++i){
+   auto id=juce::String(i); auto name=juce::String(bbv::playerProfiles[size_t(i)].name);
+   p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"attackon"+id,1},name+" adaptive attack",true));
+   p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"attacktrim"+id,1},name+" attack time multiplier",.5f,1.5f,1.f));
+  }
+  p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"cctarget",1},"CC TEST target",ccTargets(),0));
   return p;
  }
- Voicer():AudioProcessor(BusesProperties().withOutput("Output",juce::AudioChannelSet::stereo(),true)){for(auto& n: sounding)n.store(-1);startTimerHz(60);}
+ // Entry n is CC20+n; the last entry walks through all 42, 3 s each.
+ static juce::StringArray ccTargets(){
+  juce::StringArray a; for(int cc=20;cc<20+bbv::kCcCount;++cc)for(int k=0;k<bbv::kCcGroups;++k)for(int i=0;i<bbv::kPlayers;++i)
+   if(bbv::ccFor(i,k)==cc)a.add("CC"+juce::String(cc)+" "+bbv::playerProfiles[size_t(i)].name+" "+juce::String(bbv::ccGroupName[size_t(k)]).toLowerCase());
+  a.add("All 42 in turn"); return a;
+ }
+ Voicer():AudioProcessor(BusesProperties().withOutput("Output",juce::AudioChannelSet::stereo(),true)){
+  for(auto& n: sounding)n.store(0);
+  for(int i=0;i<bbv::kPlayers;++i){attackOnParam[size_t(i)]=params.getRawParameterValue("attackon"+juce::String(i));attackTrimParam[size_t(i)]=params.getRawParameterValue("attacktrim"+juce::String(i));}
+  active.fill(-1); lastCC.fill(-1); startTimerHz(60);
+ }
  ~Voicer() override {stopTimer(); midiDevice.reset();}
  const juce::String getName() const override{return "Big Band Voicer";}
  bool acceptsMidi() const override{return true;} bool producesMidi() const override{return true;} bool isMidiEffect() const override{return false;}
  double getTailLengthSeconds() const override{return 0;} int getNumPrograms() override{return 1;} int getCurrentProgram() override{return 0;} void setCurrentProgram(int) override{} const juce::String getProgramName(int) override{return {}; } void changeProgramName(int,const juce::String&) override{}
- bool hasEditor() const override{return true;} juce::AudioProcessorEditor* createEditor() override{return new juce::GenericAudioProcessorEditor(*this);}
- void prepareToPlay(double sr,int) override{sampleRate=sr; clock=0; deadline=-1; latest=-1; perf=Performance{}; attackRng=Performance{}; velocityContext.reset(); wasHuman=false;held={}; active.fill(-1); velocity.fill(0); previousMode=-1; previousFlags=-1;}
- void releaseResources() override{for(auto& n:sounding)n.store(-1); }
+ bool hasEditor() const override{return true;} juce::AudioProcessorEditor* createEditor() override;
+ void prepareToPlay(double sr,int) override{
+  // Notes that still sound are ended in the next block instead of being forgotten.
+  queueFlush(); engine.reset(engineSettings()); inputMask.fill(0); wasEngine=false; resetRequested.store(false); out.ensureSize(8192);
+  sampleRate=sr; clock=0; deadline=-1; latest=-1; perf=Performance{}; attackRng=Performance{}; velocityContext.reset(); wasHuman=false;held={}; active.fill(-1); velocity.fill(0); previousMode=-1; previousFlags=-1;}
+ void releaseResources() override{for(auto& n:sounding)n.store(0); }
+ void reset() override{resetRequested.store(true);}
  bool isBusesLayoutSupported(const BusesLayout& l) const override{return l.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
- void getStateInformation(juce::MemoryBlock& b) override{if(auto x=params.copyState().createXml())copyXmlToBinary(*x,b);}
+ void getStateInformation(juce::MemoryBlock& b) override{if(auto x=params.copyState().createXml()){x->setAttribute("stateVersion","0.3.5a");copyXmlToBinary(*x,b);}}
  void setStateInformation(const void* d,int n) override{if(auto x=getXmlFromBinary(d,n))if(x->hasTagName(params.state.getType()))params.replaceState(juce::ValueTree::fromXml(*x));}
  void processBlock(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi) override{
-  audio.clear(); out.clear(); int mode=int(*params.getRawParameterValue("mode")), count=int(*params.getRawParameterValue("voices")), first=int(*params.getRawParameterValue("channel"))-1;
+  audio.clear(); out.clear(); bypassed.store(false);
+  if(wasBypassed){wasBypassed=false;for(int k=0;k<128;++k){flushMask[size_t(k)]|=passMask[size_t(k)];passMask[size_t(k)]=0;}}
+  const auto wanted=engineSettings();
+  const bool useEngine=wanted.section!=0||wanted.sustain||wanted.lead;
+  const bool stopped=resetRequested.exchange(false);
+  if(stopped && wasEngine){queueFlush();engine.reset(wanted);inputMask.fill(0);held.fill(false);}
+  emitFlush();
+  if(!useEngine && wasEngine)engineToLegacy(); // before this block's input is tracked
+  trackInput(midi,useEngine);
+  if(useEngine)processSection(audio,midi,wanted); else processLegacy(audio,midi);
+  wasEngine=useEngine;
+ }
+ // Host bypass: end our notes, then pass the input through unchanged.
+ void processBlockBypassed(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi) override{
+  audio.clear(); out.clear();
+  if(!wasBypassed){queueFlush();engine.reset(engineSettings());held.fill(false);active.fill(-1);inputMask.fill(0);deadline=-1;wasBypassed=true;}
+  bypassed.store(true);
+  emitFlush();
+  for(const auto meta:midi){const auto m=meta.getMessage();
+   if(m.isNoteOnOrOff()){auto& mask=passMask[size_t(m.getNoteNumber())];const uint16_t bit=uint16_t(1u<<(m.getChannel()-1));if(m.isNoteOn())mask|=bit;else mask&=uint16_t(~bit);}
+   else if(m.isAllNotesOff()||m.isAllSoundOff())for(auto& mask:passMask)mask&=uint16_t(~(1u<<(m.getChannel()-1)));
+   out.addEvent(m,meta.samplePosition);}
+  for(auto& n:sounding)n.store(0);
+  clock+=audio.getNumSamples(); midi.swapWith(out);
+ }
+private:
+ // v0.3.4 path, used for ATTB with both independent modes off.
+ void processLegacy(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi){
+  int mode=int(*params.getRawParameterValue("mode")), count=int(*params.getRawParameterValue("voices")), first=int(*params.getRawParameterValue("channel"))-1;
   bool fill=*params.getRawParameterValue("fill")>0.5f;
   bool smart=*params.getRawParameterValue("smart")>0.5f, legato=*params.getRawParameterValue("legato")>0.5f, range=*params.getRawParameterValue("range")>0.5f, lead=*params.getRawParameterValue("lead")>0.5f;
   int leader=std::min(std::min(count,16-first)-1,int(*params.getRawParameterValue("leader"))-1);
@@ -80,9 +140,8 @@ public:
   std::array<bool,4> attackOn{};
   std::array<float,4> attackTrim{};
   for(int i=0;i<4;++i){
-   auto id=juce::String(i);
-   attackOn[i]=params.getRawParameterValue("attackon"+id)->load()>.5f;
-   attackTrim[i]=params.getRawParameterValue("attacktrim"+id)->load();
+   attackOn[i]=attackOnParam[size_t(i)]->load()>.5f;
+   attackTrim[i]=attackTrimParam[size_t(i)]->load();
   }
   if(!adaptive)velocityContext.reset();
   int batchSum=0,batchCount=0;
@@ -177,19 +236,154 @@ public:
    else if(m.isController()||m.isPitchWheel()||m.isChannelPressure()){for(int c=first;c<std::min(16,first+count);++c){auto copy=m;copy.setChannel(c+1);out.addEvent(copy,pos);}}
   } if(pending>=0){velocityContext.expire(clock+pending,sampleRate);update(pending);finishBatch(pending);} if(block>0)advance(block-1);
   if(block>0){for(int c=0;c<16;++c){if(human && active[c]>=0){float pitch=perf.tick(c,float(block/sampleRate),preset.cents*val("cents"),preset.depth*val("depth"),val("onset")/1000,val("amount"));out.addEvent(juce::MidiMessage::pitchWheel(c+1,Performance::bend(pitch,val("bendrange"))),block-1);}else if(wasHuman)out.addEvent(juce::MidiMessage::pitchWheel(c+1,8192),block-1);}} wasHuman=human;
-  for(int i=0;i<4;++i)sounding[i].store(first+i<16?active[first+i]:-1);
+  for(int i=0;i<bbv::kPlayers;++i)sounding[size_t(i)].store(i<4&&first+i<16?uint32_t(active[first+i]+1):0u);
+  activePlayers.store(0xFu); legacyMask=0; for(int c=first;c<std::min(16,first+count);++c)legacyMask|=1u<<c;
   clock+=block;midi.swapWith(out);
  }
+ // ---- v0.3.5a section path --------------------------------------------------
+ float raw(const char* id) const {return params.getRawParameterValue(id)->load();}
+ bbv::EngineSettings engineSettings() const {
+  bbv::EngineSettings s; auto samples=[&](float ms){return int64_t(sampleRate*ms/1000);};
+  s.section=int(raw("section")); s.sustain=raw("indepsustain")>.5f; s.lead=raw("indeplead")>.5f; s.leadRole=int(raw("leader"))-1;
+  s.mode=int(raw("mode")); s.style=int(raw("style")); s.fill=raw("fill")>.5f; s.smart=raw("smart")>.5f; s.legato=raw("legato")>.5f; s.range=raw("range")>.5f;
+  s.retrigger=raw("retrigger")>.5f; s.soloLead=raw("lead")>.5f; s.soloOverlap=samples(raw("overlap"));
+  s.leadOverlap=samples(raw("leadoverlap")); s.settle=samples(raw("settlems")); s.chordWindow=samples(35.f);
+  s.ranges[bbv::S1]={int(raw("sopranolow")),int(raw("sopranohigh"))};
+  return s;
+ }
+ void queueFlush(){
+  for(int c=0;c<16;++c){if(!wasEngine && active[size_t(c)]>=0)flushMask[size_t(active[size_t(c)])]|=uint16_t(1u<<c);
+   if(wasEngine && c<bbv::kPlayers && engine.voice(c).pitch>=0)flushMask[size_t(engine.voice(c).pitch)]|=uint16_t(1u<<c);}
+  active.fill(-1);
+ }
+ void emitFlush(){for(int k=0;k<128;++k){auto& mask=flushMask[size_t(k)];if(!mask)continue;for(int c=0;c<16;++c)if(mask>>c&1)out.addEvent(juce::MidiMessage::noteOff(c+1,k),0);mask=0;}}
+ // Last controller values, so that a player joining later has the same
+ // expression, wheel and bend as the rest. Also keeps note ownership while the
+ // v0.3.4 path is active, for a clean hand-over.
+ void trackInput(const juce::MidiBuffer& midi,bool useEngine){
+  if(!useEngine)for(const auto meta:midi){const auto m=meta.getMessage();
+   if(m.isNoteOnOrOff()){auto& mask=inputMask[size_t(m.getNoteNumber())];const uint16_t bit=uint16_t(1u<<(m.getChannel()-1));if(m.isNoteOn())mask|=bit;else mask&=uint16_t(~bit);}
+   else if(m.isAllNotesOff()||m.isAllSoundOff())inputMask.fill(0);
+   else observeController(m);}
+ }
+ void observeController(const juce::MidiMessage& m){
+  if(m.isController()){const int cc=m.getControllerNumber();if(cc==121){chaseCC.fill(-1);chaseBend=chasePressure=-1;}else if(cc<120)chaseCC[size_t(cc)]=m.getControllerValue();}
+  else if(m.isPitchWheel())chaseBend=m.getPitchWheelValue();
+  else if(m.isChannelPressure())chasePressure=m.getChannelPressureValue();
+ }
+ void leavePlayer(int c,int pos){
+  if(chaseCC[64]>=64)out.addEvent(juce::MidiMessage::controllerEvent(c+1,64,0),pos);
+  if(chaseBend>=0&&chaseBend!=8192)out.addEvent(juce::MidiMessage::pitchWheel(c+1,8192),pos);
+ }
+ void joinPlayer(int c,int pos){
+  for(int cc=1;cc<120;++cc){ // no bank select, data entry or (N)RPN
+   if(chaseCC[size_t(cc)]<0||cc==6||cc==32||cc==38||(cc>=96&&cc<=101))continue;
+   out.addEvent(juce::MidiMessage::controllerEvent(c+1,cc,chaseCC[size_t(cc)]),pos);}
+  if(chaseBend>=0)out.addEvent(juce::MidiMessage::pitchWheel(c+1,chaseBend),pos);
+  if(chasePressure>=0)out.addEvent(juce::MidiMessage::channelPressureChange(c+1,chasePressure),pos);
+ }
+ void legacyToEngine(const bbv::EngineSettings& s){
+  engine.reset(s); const unsigned now=bbv::sectionMask(s.section);
+  for(int k=0;k<128;++k)if(inputMask[size_t(k)])engine.adoptKey(k,inputMask[size_t(k)],velocity[size_t(k)],clock);
+  for(int c=0;c<16;++c){const bool stays=c<bbv::kPlayers&&(now>>c&1u);if(active[size_t(c)]<0)continue;
+   if(stays)engine.adoptVoice(c,active[size_t(c)],clock);else out.addEvent(juce::MidiMessage::noteOff(c+1,active[size_t(c)]),0);}
+  for(int c=0;c<16;++c)if((legacyMask&~now)>>c&1u)leavePlayer(c,0);
+  for(int c=0;c<bbv::kPlayers;++c)if((now&~legacyMask)>>c&1u)joinPlayer(c,0);
+  engine.finishAdoption(clock); active.fill(-1);
+ }
+ void engineToLegacy(){
+  const int first=int(raw("channel"))-1,count=int(raw("voices")); unsigned now=0;for(int c=first;c<std::min(16,first+count);++c)now|=1u<<c;
+  const unsigned before=engine.activeMask(); active.fill(-1);
+  for(int k=0;k<128;++k){inputMask[size_t(k)]=engine.inputMask(k);held[size_t(k)]=inputMask[size_t(k)]!=0;if(held[size_t(k)])velocity[size_t(k)]=engine.keyVelocity(k);}
+  for(int p=0;p<bbv::kPlayers;++p){const int note=engine.voice(p).pitch;if(note<0)continue;
+   if(now>>p&1u)active[size_t(p)]=note;else out.addEvent(juce::MidiMessage::noteOff(p+1,note),0);}
+  for(int c=0;c<16;++c){if((before&~now)>>c&1u)leavePlayer(c,0);if((now&~before)>>c&1u)joinPlayer(c,0);}
+  deadline=-1; latest=-1; previousMode=-1; // forces one legacy update at sample 0
+ }
+ void processSection(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi,const bbv::EngineSettings& s){
+  const int block=audio.getNumSamples(), presetIndex=int(raw("preset"));
+  const auto preset=Performance::presets[presetIndex];
+  const float attackMix=raw("attackmix"), amount=raw("amount");
+  bbv::JazzProfile unused{};
+  const bool human=raw("human")>.5f && raw("organic")<=.5f, protectVelocity=raw("velprotect")>.5f;
+  const bool adaptive=raw("jazzattack")>.5f && attackMix>0.f && bbv::jazzProfile(presetIndex,unused);
+  if(!adaptive)velocityContext.reset();
+  auto drain=[&]{
+   for(const auto& e:engine){const int pos=std::clamp(int(e.time-clock),0,std::max(0,block-1));
+    switch(e.type){
+     case bbv::EngineEvent::NoteOff: out.addEvent(juce::MidiMessage::noteOff(e.player+1,e.pitch),pos); break;
+     case bbv::EngineEvent::Deactivated: leavePlayer(e.player,pos); break;
+     case bbv::EngineEvent::Activated: joinPlayer(e.player,pos); break;
+     case bbv::EngineEvent::NoteOn: {
+      if(human)perf.start(e.player,preset.rate);
+      int v=e.velocity;
+      if(adaptive && attackOnParam[size_t(e.player)]->load()>.5f)
+       v=bbv::adaptiveVelocityFor(v,presetIndex,bbv::playerProfiles[size_t(e.player)],e.solo,attackMix,attackTrimParam[size_t(e.player)]->load(),
+                                  protectVelocity,velocityContext,attackRng.random()*amount);
+      out.addEvent(juce::MidiMessage::noteOn(e.player+1,e.pitch,(juce::uint8)v),pos);
+     } break;
+    }}
+   engine.clearEvents();
+  };
+  if(!wasEngine)legacyToEngine(s); else engine.setSettings(s,clock);
+  drain();
+  int pending=-1,sum=0,strikes=0;
+  auto finish=[&]{
+   if(pending<0)return;
+   velocityContext.expire(clock+pending,sampleRate);
+   engine.commit(clock+pending); drain();
+   if(adaptive&&strikes>0)velocityContext.observe(sum/strikes,clock+pending);
+   sum=strikes=0; pending=-1;
+  };
+  for(const auto meta:midi){const auto m=meta.getMessage();const int pos=meta.samplePosition;
+   if(pending>=0&&pos!=pending)finish();
+   if(pending<0){engine.advance(clock+pos);drain();}
+   if(m.isNoteOn()){engine.noteOn(m.getChannel()-1,m.getNoteNumber(),m.getVelocity());sum+=m.getVelocity();++strikes;pending=pos;}
+   else if(m.isNoteOff()){engine.noteOff(m.getChannel()-1,m.getNoteNumber());pending=pos;}
+   else if(m.isAllNotesOff()||m.isAllSoundOff()){engine.allOff(clock+pos);drain();velocityContext.reset();sum=strikes=0;pending=-1;}
+   else if(m.isController()||m.isPitchWheel()||m.isChannelPressure()){observeController(m);
+    for(int p=0;p<bbv::kPlayers;++p)if(engine.activeMask()>>p&1u){auto copy=m;copy.setChannel(p+1);out.addEvent(copy,pos);}}
+  }
+  finish();
+  if(block>0){engine.advance(clock+block-1);drain();}
+  if(block>0)for(int c=0;c<16;++c){
+   if(human && c<bbv::kPlayers && engine.voice(c).pitch>=0){float pitch=perf.tick(c,float(block/sampleRate),preset.cents*raw("cents"),preset.depth*raw("depth"),raw("onset")/1000,amount);out.addEvent(juce::MidiMessage::pitchWheel(c+1,Performance::bend(pitch,raw("bendrange"))),block-1);}
+   else if(wasHuman)out.addEvent(juce::MidiMessage::pitchWheel(c+1,8192),block-1);}
+  wasHuman=human;
+  for(int p=0;p<bbv::kPlayers;++p){const auto& v=engine.voice(p);sounding[size_t(p)].store(v.pitch<0?0u:(v.generation<<8)|uint32_t(v.pitch+1));}
+  activePlayers.store(engine.activeMask()); shownLead.store(engine.leadPlayer()); shownExceptions.store(engine.commonToneExceptions());
+  clock+=block; midi.swapWith(out);
+ }
+public:
+ // For the diagnostic strip; message thread only.
+ juce::String describe() const {
+  const int section=int(raw("section")); const auto& cfg=bbv::sections[size_t(section)]; const bool sectionMode=section!=0||raw("indepsustain")>.5f||raw("indeplead")>.5f;
+  juce::String s; s<<"Section "<<cfg.name<<(sectionMode?"  |  v0.3.5a engine":"  |  v0.3.4 compatible path");
+  if(raw("organic")>.5f||raw("cctest")>.5f)s<<"  |  bigband port: "<<(midiDevice?"open":"NOT FOUND");
+  s<<"\n";
+  for(int i=0;i<cfg.count;++i){const int p=cfg.players[size_t(i)];const int note=int(sounding[size_t(p)].load()&255u)-1;
+   s<<bbv::playerCode[size_t(p)]<<" ch"<<(p+1)<<": "<<(note<0?juce::String("-"):juce::MidiMessage::getMidiNoteName(note,true,true,5))<<(sectionMode&&raw("indeplead")>.5f&&shownLead.load()==p?" LEAD":"")<<(i+1<cfg.count?"    ":"\n");}
+  s<<"Attack curve: Alto 1 measured, all others ESTIMATED from Alto 1.  Soprano range ESTIMATED.";
+  if(shownExceptions.load())s<<"  Common-tone range exceptions: "<<int(shownExceptions.load());
+  return s;
+ }
 private:
+ bbv::VoiceEngine engine;
+ std::array<std::atomic<float>*,bbv::kPlayers> attackOnParam{}, attackTrimParam{};
+ std::array<uint16_t,128> inputMask{}, passMask{}, flushMask{};
+ std::array<int,128> chaseCC=[]{std::array<int,128> a{};a.fill(-1);return a;}();
+ int chaseBend=-1,chasePressure=-1; bool wasEngine=false,wasBypassed=false; unsigned legacyMask=0xFu;
+ std::atomic<bool> resetRequested{false},bypassed{false};
+ std::atomic<unsigned> activePlayers{0xFu}; std::atomic<int> shownLead{-1}; std::atomic<uint32_t> shownExceptions{0};
  // Message-thread-only device access: no OS MIDI calls in processBlock.
  std::unique_ptr<juce::MidiOutput> midiDevice;
  double testStart=0, nextRetry=0;
  int lastSent=-1;
- Organic organic; std::array<std::atomic<int>,4> sounding; std::array<int,24> lastCC{}; double lastTick=0; bool wasTest=false;
+ Organic organic; std::array<std::atomic<uint32_t>,bbv::kPlayers> sounding; std::array<int,bbv::kCcCount> lastCC{}; int lastTarget=-1; double lastTick=0; bool wasTest=false;
  void timerCallback() override {
   const double now=juce::Time::getMillisecondCounterHiRes();
   bool test=params.getRawParameterValue("cctest")->load()>.5f;
-  bool automatic=params.getRawParameterValue("organic")->load()>.5f;
+  bool automatic=params.getRawParameterValue("organic")->load()>.5f && !bypassed.load();
   if(!test && !automatic){
    midiDevice.reset(); lastSent=-1; nextRetry=0; lastCC.fill(-1); lastTick=0; wasTest=false; return;
   }
@@ -208,8 +402,13 @@ private:
    if(wasTest)lastCC.fill(-1);wasTest=false;
    float dt=lastTick>0?float(std::clamp((now-lastTick)/1000.0,0.0,.1)):.016f;lastTick=now;
    auto val=[&](const juce::String& id){return params.getRawParameterValue(id)->load();};
-   for(int i=0;i<4;++i){auto values=organic.tick(i,sounding[i].load(),dt,int(val("preset")),val("amount"),val("onset")/1000.f);
-    for(int k=0;k<6;++k){auto id=juce::String(k);int j=k*4+i;if(val("auto"+id)<.5f){lastCC[j]=-1;continue;}
+   const unsigned playing=activePlayers.load();
+   for(int i=0;i<bbv::kPlayers;++i){
+    // Players outside the section get nothing; they are refreshed on return.
+    if(!(playing>>i&1u)){for(int k=0;k<6;++k)lastCC[size_t(bbv::ccFor(i,k)-20)]=-1;continue;}
+    const uint32_t state=sounding[size_t(i)].load();
+    auto values=organic.tick(i,int(state&255u)-1,dt,int(val("preset")),val("amount"),val("onset")/1000.f,state>>8);
+    for(int k=0;k<6;++k){auto id=juce::String(k);int j=bbv::ccFor(i,k)-20;if(val("auto"+id)<.5f){lastCC[j]=-1;continue;}
      float lo=val("min"+id),hi=val("max"+id);if(lo>hi)std::swap(lo,hi);
      int v=int(127.f*(lo+(hi-lo)*values[k])+.5f);
      if(v!=lastCC[j]){midiDevice->sendMessageNow(juce::MidiMessage::controllerEvent(1,20+j,v));lastCC[j]=v;}
@@ -219,8 +418,11 @@ private:
   if(!wasTest){testStart=now;lastSent=-1;}wasTest=true;
   const double phase=std::fmod((now-testStart)/3000.0,1.0);
   const int value=int(127.0*(1.0-std::abs(2.0*phase-1.0))+.5);
+  int target=int(params.getRawParameterValue("cctarget")->load());
+  if(target>=bbv::kCcCount)target=int((now-testStart)/3000.0)%bbv::kCcCount;
+  if(target!=lastTarget){lastTarget=target;lastSent=-1;}
   if(value!=lastSent){
-   midiDevice->sendMessageNow(juce::MidiMessage::controllerEvent(1,20,value));
+   midiDevice->sendMessageNow(juce::MidiMessage::controllerEvent(1,20+target,value));
    lastSent=value;
   }
  }
@@ -229,4 +431,20 @@ private:
  Performance perf; double sampleRate=44100; int64_t clock=0,deadline=-1; int latest=-1; bool wasHuman=false;
  std::array<bool,128> held{}; std::array<int,128> velocity{}; std::array<int,16> active{}; juce::MidiBuffer out; int previousMode=-1,previousCount=-1,previousFirst=-1; bool previousFill=false; int previousFlags=-1;
 };
+// Generic parameter list with a small live routing/diagnostic strip on top.
+class VoicerEditor final : public juce::AudioProcessorEditor, private juce::Timer {
+public:
+ explicit VoicerEditor(Voicer& v):AudioProcessorEditor(v),voicer(v),list(v){
+  strip.setJustificationType(juce::Justification::topLeft); strip.setMinimumHorizontalScale(.7f);
+  addAndMakeVisible(strip); addAndMakeVisible(list); setResizable(true,false);
+  setSize(std::max(640,list.getWidth()),std::min(760,list.getHeight()+stripHeight)); timerCallback(); startTimerHz(10);
+ }
+ void resized() override{auto r=getLocalBounds();strip.setBounds(r.removeFromTop(stripHeight).reduced(8,4));list.setBounds(r);}
+ void paint(juce::Graphics& g) override{g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));}
+private:
+ void timerCallback() override{strip.setText(voicer.describe(),juce::dontSendNotification);}
+ static constexpr int stripHeight=64;
+ Voicer& voicer; juce::Label strip; juce::GenericAudioProcessorEditor list;
+};
+juce::AudioProcessorEditor* Voicer::createEditor(){return new VoicerEditor(*this);}
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new Voicer();}

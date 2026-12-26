@@ -89,22 +89,30 @@ struct VelocityContext {
         return float(input);
     }
 };
-inline int adaptiveVelocity(int input,int preset,int voice,bool solo,
-                            float strength,float trim,bool protectOutliers,
-                            const VelocityContext& context,float variation) noexcept {
+// v0.3.5a: instrument-explicit core so every physical player can use it.
+inline int adaptiveVelocityFor(int input,int preset,const InstrumentProfile& instrument,bool solo,
+                               float strength,float trim,bool protectOutliers,
+                               const VelocityContext& context,float variation) noexcept {
     input=std::clamp(input,1,127);
     JazzProfile style{};
-    if(strength<=0.f || voice<0 || voice>=4 || !jazzProfile(preset,style)) return input;
+    if(strength<=0.f || !jazzProfile(preset,style)) return input;
     float v=protectOutliers?context.compress(input):float(input);
     float t=std::clamp((v-20.f)/107.f,0.f,1.f);
     float slow=solo?style.soloSlowMs:style.slowMs;
     float fast=solo?style.soloFastMs:style.fastMs;
     // Gentle response, with context still influencing attack.
     float ms=(slow+(fast-slow)*t)*std::clamp(trim,.5f,1.5f);
-    float mapped=velocityForRise(ms,saxProfiles[voice]);
+    float mapped=velocityForRise(ms,instrument);
     // Bound variation; never apply to an unchanged sounding note.
     mapped+=std::clamp(variation,-1.f,1.f)*(solo?3.f:1.5f);
     float mix=std::clamp(strength,0.f,1.f);
     return std::clamp(int(std::lround(input+mix*(mapped-input))),1,127);
+}
+// v0.3.4 entry point: four-player section by rank. Behaviour unchanged.
+inline int adaptiveVelocity(int input,int preset,int voice,bool solo,
+                            float strength,float trim,bool protectOutliers,
+                            const VelocityContext& context,float variation) noexcept {
+    if(voice<0 || voice>=4) return std::clamp(input,1,127);
+    return adaptiveVelocityFor(input,preset,saxProfiles[size_t(voice)],solo,strength,trim,protectOutliers,context,variation);
 }
 }

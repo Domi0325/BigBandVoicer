@@ -1,0 +1,9 @@
+Command: /usr/bin/g++ -std=c++17 -O2 tests/JazzAttackTests.cpp
+Exit code: 0
+JazzAttack tests passed
+20 -> Ballad 26 / Fast 53
+40 -> Ballad 30 / Fast 60
+60 -> Ballad 33 / Fast 66
+80 -> Ballad 37 / Fast 72
+100 -> Ballad 40 / Fast 78
+127 -> Ballad 60 / Fast 100

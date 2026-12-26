@@ -1,3 +1,12 @@
+# Big Band Voicer v0.3.5a - seven-player routing, independent sustain and lead
+Adds eight sax sections, 42 CCs, independent voice sustain and independent lead.
+All new features are off by default; with ATTB and both features off the v0.3.4
+code path runs unchanged. Not yet built on Windows or tested in FL Studio.
+- Report and known limits (Hungarian): OVERNIGHT_REPORT.md
+- Build, install, FL checklist, rollback (Hungarian): FL_TESZT_UTMUTATO.md
+- Tests: tests/run_linux.sh [path to a JUCE 8.0.6 checkout]
+- `-DBBV_SIDE_BY_SIDE=ON` builds a separate TEST identity next to the working plugin.
+
 # Big Band Voicer v0.3.4 – Jazz Adaptive Attack (experimental source)
 Based on the uploaded BigBandVoicer-0.3.3.zip. This is stage 1 of the performance engine.
 The VST3 manufacturer code, plugin code and PRODUCT_NAME are unchanged intentionally
