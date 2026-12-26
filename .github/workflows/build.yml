@@ -6,9 +6,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --target JazzAttackTests VoiceEngineTests
+      - run: .\build\Release\JazzAttackTests.exe
+      - run: .\build\Release\VoiceEngineTests.exe
+      - run: python tests/test_bridge.py
+      # 1. TEST identity: installs next to the working plugin
+      - run: cmake -S . -B build-test -A x64 -DBBV_SIDE_BY_SIDE=ON
+      - run: cmake --build build-test --config Release --target BigBandVoicer_VST3
+      # 2. Upgrade: same identity as v0.3.4, replaces it when installed
       - run: cmake --build build --config Release --target BigBandVoicer_VST3
       - uses: actions/upload-artifact@v4
         with:
-          name: BigBandVoicer-Windows
+          name: 1-TEST-side-by-side
+          path: build-test/BigBandVoicer_artefacts/Release/VST3/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 2-UPGRADE-replaces-v0.3.4
           path: build/BigBandVoicer_artefacts/Release/VST3/
           if-no-files-found: error
